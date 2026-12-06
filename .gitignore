@@ -6,3 +6,6 @@ dist/
 
 # Ausgangsdateien (z. B. Musik) – nicht als Einzeldatei veröffentlichen
 /media/
+
+# lokale Notizen
+/Checkliste-Rechtstexte.md

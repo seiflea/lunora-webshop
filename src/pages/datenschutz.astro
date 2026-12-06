@@ -1,11 +1,28 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
 import { site } from '../data/site';
+const sections = [
+  { id: 'verantwortliche', title: 'Verantwortliche und Kontakt' },
+  { id: 'hinweise', title: 'Allgemeine Hinweise' },
+  { id: 'datenverarbeitung', title: 'Verarbeitung personenbezogener Daten' },
+  { id: 'cookies', title: 'Cookies und lokaler Browserspeicher' },
+  { id: 'webanalyse', title: 'Webanalyse' },
+  { id: 'empfaenger', title: 'Empfänger und Übermittlung in andere Länder' },
+  { id: 'speicherdauer', title: 'Speicherdauer und Löschung' },
+  { id: 'rechte', title: 'Ihre Rechte' },
+  { id: 'aktualitaet', title: 'Aktualität' },
+];
 ---
 <LegalLayout title="Datenschutzerklärung">
   <p>Diese Datenschutzerklärung informiert Sie darüber, welche personenbezogenen Daten beim Besuch und bei der Nutzung unseres Webshops verarbeitet werden, zu welchen Zwecken das geschieht, auf welcher Rechtsgrundlage und wie lange die Daten gespeichert werden. Maßgeblich sind die Datenschutz-Grundverordnung (DSGVO) und für die Speicherung von Informationen auf Ihrem Endgerät das Telekommunikationsgesetz 2021 (TKG 2021). Bestellungen, Zahlungen und Kontaktanfragen sind auf dieser Studienwebsite simuliert.</p>
 
-  <h2>Verantwortliche und Kontakt</h2>
+  <nav class="mt-6" aria-label="Inhalt der Datenschutzerklärung">
+    <ol class="list-decimal space-y-1 pl-6">
+      {sections.map(({ id, title }) => <li><a href={`#${id}`}>{title}</a></li>)}
+    </ol>
+  </nav>
+
+  <h2 id={sections[0].id} class="scroll-mt-24">1. {sections[0].title}</h2>
   <address class="break-words not-italic">
     {site.company}<br />
     {site.address}<br />
@@ -13,16 +30,18 @@ import { site } from '../data/site';
   </address>
   <p class="mt-4">Die Angaben bezeichnen das fiktive Unternehmen im Studienprojekt. Die Musteradresse empfängt keine Nachrichten.</p>
 
-  <h2>Server-Protokolle und Hosting</h2>
+  <h2 id={sections[1].id} class="scroll-mt-24">2. {sections[1].title}</h2>
+  <p>Personenbezogene Daten sind Angaben, die sich einer Person zuordnen lassen, etwa ein Name, eine E-Mail-Adresse oder eine IP-Adresse. Diese Erklärung gilt für den Webshop und die darin eingebundene Demo-App. Die Angaben zum Abo-Betrieb beschreiben das Geschäftsmodell der Übung.</p>
+
+  <h2 id={sections[2].id} class="scroll-mt-24">3. {sections[2].title}</h2>
+  <h3>Besuch der Website und Server-Protokolle</h3>
   <ul>
     <li><strong>Hosting und Verbindungsdaten.</strong> Beim Aufruf der Website erhält der Hosting-Anbieter GitHub Pages Verbindungsdaten. GitHub protokolliert und speichert die IP-Adresse der Besuchenden zu Sicherheitszwecken.</li>
     <li><strong>Zweck und Rechtsgrundlage.</strong> Die Bereitstellung und Absicherung der Website dienen dem berechtigten Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).</li>
-    <li><strong>Speicherdauer.</strong> Die <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">Dokumentation zu GitHub Pages</a> nennt keine konkrete Aufbewahrungsfrist für die IP-Protokolle.</li>
-    <li>Informationen zur Verarbeitung durch GitHub und zu internationalen Übermittlungen finden Sie in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</li>
   </ul>
   <p>Schriftart, Bilder und Videos werden ebenfalls über GitHub Pages ausgeliefert. Dafür sind keine externen Schrift- oder Videodienste eingebunden.</p>
 
-  <h2>Kontakt mit uns und Demo-Anmeldung</h2>
+  <h3>Kontaktformular und Demo-Anmeldung</h3>
   <ul>
     <li><strong>Kontaktformular in der Demo.</strong> Name, E-Mail-Adresse, Thema und Nachricht werden bei aktiviertem JavaScript im Browser verarbeitet. Sie sehen eine Bestätigung, aber es wird keine Nachricht versendet.</li>
     <li><strong>Demo-Anmeldung.</strong> Der Vorname wird für die Begrüßung lokal im Browser gespeichert. Ein Passwort ist nicht erforderlich.</li>
@@ -31,14 +50,14 @@ import { site } from '../data/site';
   </ul>
   <p>Bitte verwenden Sie in der Demo nur Beispieldaten.</p>
 
-  <h2>Datenspeicherung bei Bestellung und Zahlung</h2>
-  <h3>Testkasse</h3>
+  <h3>Bestellung und Zahlung</h3>
+  <p><strong>Testkasse.</strong></p>
   <ul>
     <li>Name, E-Mail-Adresse, Tarif und Zahlungsart werden bei aktiviertem JavaScript im Browser verarbeitet. Bitte verwenden Sie nur Beispieldaten.</li>
     <li>Die Demo zeigt eine Bestätigung an. Sie fragt keine vollständigen Zahlungsdaten ab, hat keinen Zahlungsdienst angebunden und löst keine Zahlung aus.</li>
     <li>Bei einem Abbruch des simulierten Bestellvorgangs wird kein Bestelldatensatz angelegt.</li>
   </ul>
-  <h3>Vorgesehener Abo-Betrieb</h3>
+  <p class="mt-4"><strong>Vorgesehener Abo-Betrieb.</strong></p>
   <p>Für den Abo-Abschluss, die Freischaltung und die Abrechnung wären folgende Angaben erforderlich (Art. 6 Abs. 1 lit. b DSGVO).</p>
   <ul>
     <li>Name und E-Mail-Adresse</li>
@@ -47,20 +66,17 @@ import { site } from '../data/site';
   </ul>
   <ul>
     <li><strong>Zahlung.</strong> Zahlungsdaten würden direkt beim externen Zahlungsdienst eingegeben. Der Shop würde nur die Angaben erhalten, die zur Zuordnung der Zahlung und zur Freischaltung des Abos nötig sind.</li>
-    <li><strong>Empfänger.</strong> Für den technischen Betrieb und die Kommunikation kommen Hosting- und E-Mail-Dienstleister in Betracht. Der Zahlungsdienst würde die Zahlung abwickeln.</li>
-    <li><strong>Speicherdauer.</strong> Vertragsdaten würden so lange gespeichert, wie sie zur Abwicklung erforderlich sind. Steuerlich relevante Unterlagen wie Rechnungen wären gemäß <a href="https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR12057374/NOR12057374.pdf">§ 132 BAO</a> grundsätzlich sieben Jahre aufzubewahren (Art. 6 Abs. 1 lit. c DSGVO).</li>
   </ul>
-  <p>Es gibt keine automatisierten Entscheidungen mit rechtlicher oder vergleichbar erheblicher Wirkung.</p>
+  <p>Ohne die erforderlichen Bestellangaben wäre ein Abo-Abschluss im vorgesehenen Geschäftsbetrieb nicht möglich. Die Einwilligung in die Reichweitenmessung wäre freiwillig. Es gibt keine automatisierten Entscheidungen mit rechtlicher oder vergleichbar erheblicher Wirkung.</p>
 
-  <h2>Zyklusangaben und Gesundheitsdaten</h2>
+  <h3>Zyklusangaben und Gesundheitsdaten</h3>
   <p>Ein persönlicher Zyklustag und die daraus abgeleitete Zyklusphase können Gesundheitsdaten nach Art. 9 DSGVO sein.</p>
   <ul>
     <li><strong>In der Demo</strong> wird der Zyklustag lokal verarbeitet, um die Phase anzuzeigen. Bitte verwenden Sie Beispieldaten.</li>
     <li><strong>Im vorgesehenen Betrieb</strong> sollen persönliche Zyklusangaben nur nach gesonderter ausdrücklicher Einwilligung verarbeitet oder mit einem Konto synchronisiert werden (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO). Diese Einwilligung wäre jederzeit mit Wirkung für die Zukunft widerrufbar.</li>
   </ul>
 
-  <h2>Cookies, Browserspeicher und Statistik</h2>
-  <h3>Lokaler Browserspeicher</h3>
+  <h2 id={sections[3].id} class="scroll-mt-24">4. {sections[3].title}</h2>
   <p>Die Website speichert folgende Angaben im lokalen Browserspeicher (Local Storage).</p>
   <ul>
     <li>Vorname aus der Demo-Anmeldung für die Begrüßung</li>
@@ -68,17 +84,32 @@ import { site } from '../data/site';
     <li>Einstellungen zur Animation und Audiodeskription</li>
     <li>Auswahl im Cookie-Dialog</li>
   </ul>
-  <p>Die Angaben bleiben im Browser, bis die Website-Daten gelöscht werden. Nach <a href="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40238623/NOR40238623.pdf">§ 165 Abs. 3 TKG 2021</a> ist keine zusätzliche Einwilligung erforderlich, soweit das Speichern oder Auslesen für eine ausdrücklich gewünschte Funktion unbedingt erforderlich ist.</p>
+  <p>Nach <a href="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40238623/NOR40238623.pdf">§ 165 Abs. 3 TKG 2021</a> ist keine zusätzliche Einwilligung erforderlich, soweit das Speichern oder Auslesen für eine ausdrücklich gewünschte Funktion unbedingt erforderlich ist.</p>
   <p class="mt-4">Im vorgesehenen Abo-Betrieb wäre Art. 6 Abs. 1 lit. b DSGVO die Rechtsgrundlage, soweit personenbezogene Daten für eine vertraglich vereinbarte Funktion erforderlich sind. Für persönliche Gesundheitsdaten gelten zusätzlich die oben genannten Voraussetzungen.</p>
 
-  <h3>Statistik</h3>
+  <h2 id={sections[4].id} class="scroll-mt-24">5. {sections[4].title}</h2>
   <ul>
     <li><strong>Demo.</strong> Wenn Sie „Statistik“ auswählen, protokolliert die Demo den Seitenaufruf in der Browserkonsole. Es ist kein externer Analysedienst eingebunden. Sie können Ihre Auswahl jederzeit über „Cookie-Einstellungen“ in der Fußzeile ändern.</li>
     <li><strong>Vorgesehene Reichweitenmessung.</strong> Dafür wäre selbst gehostetes Matomo vorgesehen. Erfasst würden aufgerufene Shopseiten, Zeitpunkte und eine gekürzte IP-Adresse. Formulareingaben und Zyklusdaten wären davon ausgenommen.</li>
-    <li><strong>Einwilligung und Speicherdauer.</strong> Die Reichweitenmessung wäre freiwillig und würde erst nach Einwilligung beginnen (Art. 6 Abs. 1 lit. a DSGVO und § 165 Abs. 3 TKG 2021). Die Rohdaten würden nach 90 Tagen gelöscht.</li>
+    <li><strong>Einwilligung.</strong> Die Reichweitenmessung wäre freiwillig und würde erst nach Einwilligung beginnen (Art. 6 Abs. 1 lit. a DSGVO und § 165 Abs. 3 TKG 2021).</li>
   </ul>
 
-  <h2>Ihre Rechte als betroffene Person</h2>
+  <h2 id={sections[5].id} class="scroll-mt-24">6. {sections[5].title}</h2>
+  <ul>
+    <li><strong>Hosting.</strong> GitHub erhält beim Aufruf der Website Verbindungsdaten. GitHub beschreibt in seiner <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement#international-data-transfers">Datenschutzerklärung</a>, dass die Verarbeitung auch in den USA erfolgen kann. GitHub nennt dort das EU-US Data Privacy Framework und Standardvertragsklauseln als mögliche Grundlagen für internationale Übermittlungen.</li>
+    <li><strong>Vorgesehener Geschäftsbetrieb.</strong> Als Empfänger kämen Hosting- und E-Mail-Dienstleister für den Betrieb und die Kommunikation sowie ein Zahlungsdienstleister für die Zahlungsabwicklung in Betracht.</li>
+  </ul>
+
+  <h2 id={sections[6].id} class="scroll-mt-24">7. {sections[6].title}</h2>
+  <ul>
+    <li><strong>IP-Protokolle.</strong> Die <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">Dokumentation zu GitHub Pages</a> nennt keine konkrete Aufbewahrungsfrist.</li>
+    <li><strong>Browserspeicher.</strong> Demo-Eingaben und Einstellungen, die lokal gespeichert werden, bleiben im Browser, bis Sie die Website-Daten löschen.</li>
+    <li><strong>Kontakt und Vertragsdaten im vorgesehenen Betrieb.</strong> Anfragen würden bis zum Abschluss der Bearbeitung einschließlich etwaiger Rückfragen gespeichert. Vertragsdaten würden so lange aufbewahrt, wie sie zur Abwicklung erforderlich sind.</li>
+    <li><strong>Rechnungen.</strong> Steuerlich relevante Unterlagen wären gemäß <a href="https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR12057374/NOR12057374.pdf">§ 132 BAO</a> grundsätzlich sieben Jahre aufzubewahren (Art. 6 Abs. 1 lit. c DSGVO).</li>
+    <li><strong>Webanalyse im vorgesehenen Betrieb.</strong> Die Matomo-Rohdaten würden nach 90 Tagen gelöscht.</li>
+  </ul>
+
+  <h2 id={sections[7].id} class="scroll-mt-24">8. {sections[7].title}</h2>
   <p>Unter den gesetzlichen Voraussetzungen stehen Ihnen folgende Rechte zu.</p>
   <ul>
     <li>Auskunft über Ihre personenbezogenen Daten (Art. 15 DSGVO)</li>
@@ -91,6 +122,6 @@ import { site } from '../data/site';
   </ul>
   <p>Sie können sich außerdem bei der <a href="https://dsb.gv.at/eingabe-an-die-dsb/beschwerde">Österreichischen Datenschutzbehörde</a>, Barichgasse 40–42, 1030 Wien, beschweren.</p>
 
-  <h2>Stand der Erklärung</h2>
+  <h2 id={sections[8].id} class="scroll-mt-24">9. {sections[8].title}</h2>
   <p><time datetime="2026-12-06">6. Dezember 2026</time></p>
 </LegalLayout>

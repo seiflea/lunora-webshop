@@ -30,11 +30,14 @@ const features = [
       </div>
     </div>
 
-    <ul class="grid grid-cols-2 gap-4" aria-label="Die vier Zyklusphasen">
+    <div>
+    <!-- Überschriften-Gliederung: H1 > H2 (unsichtbar) > H3 je Phase -->
+    <h2 id="phases-h" class="sr-only">Die vier Zyklusphasen</h2>
+    <ul class="grid grid-cols-2 gap-4" aria-labelledby="phases-h">
       {phases.map((p, i) => (
         <li class={`rounded-card p-5 shadow-soft ${tintBg[p.tint]} ${i % 2 ? 'translate-y-6' : ''}`}>
           <img src={url(`media/emoji/${p.icon}.png`)} alt="" width="256" height="256" class="size-14 drop-shadow-md" />
-          <h2 class={`mt-3 font-semibold ${tintText[p.tint]}`}>{p.name}</h2>
+          <h3 class={`mt-3 font-semibold ${tintText[p.tint]}`}>{p.name}</h3>
           <p class="text-sm text-ink-soft">Tag {p.days[0]}–{p.days[1]}</p>
           <ul class="mt-3 flex gap-1" aria-label="Typische Lebensmittel">
             {p.foods.slice(0, 3).map((f) => (
@@ -44,6 +47,7 @@ const features = [
         </li>
       ))}
     </ul>
+    </div>
   </section>
 
   <!-- Features -->

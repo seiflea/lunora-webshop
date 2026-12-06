@@ -6,7 +6,7 @@ const { recipes, label } = Astro.props;
 ---
 <div class="relative" data-carousel>
   <ul class="carousel carousel-center relative flex select-none items-center gap-5 overflow-x-auto py-6 cursor-grab" tabindex="0" aria-label={label} data-track>
-    {recipes.map((r, i) => <RecipeCard recipe={r} index={i} />)}
+    {recipes.map((r, i) => <RecipeCard recipe={r} index={i} total={recipes.length} />)}
   </ul>
   <div class="mt-2 flex items-center justify-center gap-4">
     <button type="button" data-prev class="grid size-11 place-items-center rounded-full bg-white ring-1 ring-ink/10 hover:bg-rose-soft disabled:opacity-40">
@@ -15,7 +15,7 @@ const { recipes, label } = Astro.props;
     </button>
     <div class="flex gap-1" data-dots>
       {recipes.map((r, i) => (
-        <button type="button" data-dot={i} class="grid size-6 place-items-center" aria-label={`Rezept ${i + 1}: ${r.title}`}>
+        <button type="button" data-dot={i} class="grid size-6 place-items-center" aria-label={`Rezept ${i + 1} von ${recipes.length}: ${r.title}`}>
           <!-- inaktive Punkte: ink-soft (≈ 6:1 zum Hintergrund, WCAG 1.4.11 verlangt 3:1) -->
           <span class="block size-2.5 rounded-full bg-ink-soft transition-all [[aria-current=true]>&]:w-6 [[aria-current=true]>&]:bg-ink"></span>
         </button>

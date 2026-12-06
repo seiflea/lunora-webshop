@@ -10,7 +10,7 @@ const paid = plans.filter((p) => p.priceCents > 0);
     <p class="mt-2 text-ink-soft">Simulierter Bestellvorgang. Es werden keine Daten übertragen und nichts berechnet.</p>
 
     <div class="mt-8 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-      <form id="checkout" class="card space-y-6 p-6 sm:p-8" novalidate>
+      <form id="checkout" aria-label="Bestellformular" class="card space-y-6 p-6 sm:p-8" novalidate>
         <fieldset>
           <legend class="text-lg font-semibold">Plan</legend>
           <div class="mt-3 grid gap-3 sm:grid-cols-2">

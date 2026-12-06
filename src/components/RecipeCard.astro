@@ -1,8 +1,8 @@
 ---
 import type { Recipe } from '../data/phases';
 import { url } from '../data/site';
-interface Props { recipe: Recipe; index: number }
-const { recipe: r, index } = Astro.props;
+interface Props { recipe: Recipe; index: number; total: number }
+const { recipe: r, index, total } = Astro.props;
 const bg = ['bg-blush-soft', 'bg-mint', 'bg-rose-soft', 'bg-sprout'][index % 4];
 ---
 <li class="recipe-slide w-[17rem] shrink-0 origin-center will-change-transform sm:w-[19rem]" data-slide>
@@ -11,7 +11,7 @@ const bg = ['bg-blush-soft', 'bg-mint', 'bg-rose-soft', 'bg-sprout'][index % 4];
       <p class="chip bg-white/80 text-xs text-ink">✦ Für deine Phase</p>
       <button type="button" aria-pressed="false" data-fav
         class="grid size-10 place-items-center rounded-full bg-white text-ink shadow-sm aria-pressed:text-blush-ink">
-        <span class="sr-only">{r.title} merken</span>
+        <span class="sr-only">Merken: {r.title}</span>
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" class="fill-none stroke-current stroke-2 [[aria-pressed=true]_&]:fill-current"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
       </button>
     </div>
@@ -21,7 +21,7 @@ const bg = ['bg-blush-soft', 'bg-mint', 'bg-rose-soft', 'bg-sprout'][index % 4];
     </div>
 
     <div class="mt-5 flex items-end justify-between gap-3">
-      <h3 class="text-lg font-semibold leading-snug">{r.title}</h3>
+      <h3 class="text-lg font-semibold leading-snug"><span class="sr-only">Rezept {index + 1} von {total}: </span>{r.title}</h3>
       <p class="shrink-0 text-lg font-semibold">{r.kcal}<span class="text-sm font-normal text-ink-soft"> kcal</span></p>
     </div>
     <p class="mt-1 text-sm text-ink-soft">⏱ {r.minutes} min</p>

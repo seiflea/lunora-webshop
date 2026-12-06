@@ -37,7 +37,11 @@ export function initDashboard() {
       document.querySelectorAll<HTMLElement>('[data-phase-panel]').forEach((el) =>
         (el.hidden = el.dataset.phasePanel !== p.id));
       currentPhase = p.id;
-      if (announce) live.textContent = `Aktuelle Phase: ${p.name}`;
+      // kurz verzögert, damit NVDA die Ansage nicht mit „Umschalter gedrückt“ des Buttons verschluckt
+      if (announce) {
+        live.textContent = '';
+        setTimeout(() => (live.textContent = `Aktuelle Phase: ${p.name}`), 400);
+      }
       document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((c) => carousels.get(c)?.());
     }
     if (persist) localStorage.setItem('pt-day', String(day));

@@ -19,7 +19,7 @@ Verwendete Tools: Claude (Anthropic) über Claude Code sowie ChatGPT (OpenAI) f�
 | Bewegungsmarke | ChatGPT erzeugte die GIF-Animation anhand des bestehenden Blumenlogos | Auswahl der Vorlage und eigener Prompt mit Vorgaben zu Bewegung, Symbolik, Farben und Proportionen |
 | Demo-Inhalte | Demo-Datensatz (Phasen, Lebensmittel, Nährwerte, Rezepttitel), kurze Werbe-/Funktionstexte auf Start- und Preisseite | Prüfung/Überarbeitung |
 | Gemockte Prozesse | Cookie-Banner-Logik, Mock-Login, Mock-Checkout, Kontaktformular-Validierung (ohne Rechtstexte) | – |
-| Logo (SVG) | Umsetzung der Bildmarke nach Vorgabe (minimalistische Blume, nur Rosa- und Grüntöne) | Wird im Rahmen von Aufgabe 3 selbst gestaltet/geprüft |
+| Logo (SVG) | Umsetzung der Bildmarke nach Vorgabe (minimalistische Blume, nur Rosa- und Grüntöne) | Gestaltungsvorgaben, Prüfung im Rahmen der Markenrecherche |
 | Video | Automatisierte Bildschirmaufnahme der Website (Playwright-Skript), Schnitt, Einmischen der Musik (ffmpeg), Untertitel, Videobeschreibung, Audiodeskription (Beschreibungstexte, Skript zum Schneiden/Angleichen der Sprachaufnahmen und Einmischen, Umschalter im Player) | Auswahl der Musik, Lizenzprüfung der Musik, Einsprechen der Audiodeskription |
 | Deployment | GitHub-Actions-Workflow für GitHub Pages | – |
 | README | Technische Faktenübersicht (welche Daten wo verarbeitet werden, Medien, Hosting) als Grundlage für die selbst verfassten Rechtstexte – ohne rechtliche Bewertung | Rechtliche Bewertung und Texte |
@@ -33,7 +33,7 @@ Verwendete Tools: Claude (Anthropic) über Claude Code sowie ChatGPT (OpenAI) f�
 - Markenrecherche, Bedeutung der Marken, Zuordnung der Nizza-Klassen
 - Dokumentation der Urheberrechte und Lizenzen der Medien
 
-Diese Inhalte sind auf der Website als „✍️ Platzhalter“ markiert und werden eigenständig verfasst.
+Diese Inhalte habe ich eigenständig verfasst.
 
 ## Kurzfassung für das Abgabefeld
 

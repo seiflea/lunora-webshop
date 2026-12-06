@@ -7,7 +7,7 @@ const paid = plans.filter((p) => p.priceCents > 0);
 <Layout title="Kasse" description="Simulierter Checkout">
   <div class="container-page py-12 md:py-16">
     <h1 class="text-4xl font-semibold tracking-tight">Kasse</h1>
-    <p class="mt-2 text-ink-soft">Simulierter Bestellvorgang – es werden keine Daten übertragen und nichts berechnet.</p>
+    <p class="mt-2 text-ink-soft">Simulierter Bestellvorgang. Es werden keine Daten übertragen und nichts berechnet.</p>
 
     <div class="mt-8 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
       <form id="checkout" class="card space-y-6 p-6 sm:p-8" novalidate>
@@ -63,7 +63,7 @@ const paid = plans.filter((p) => p.priceCents > 0);
             <input type="checkbox" name="privacy" required aria-describedby="privacy-err" class="mt-1 size-5 shrink-0 accent-ink" />
             <span>Ich habe die <a class="text-blush-ink underline" href={url('datenschutz')}>Datenschutzhinweise zur Testbestellung</a> zur Kenntnis genommen. <span aria-hidden="true">*</span></span>
           </label>
-          <p id="privacy-err" class="text-sm text-blush-ink" hidden>Bitte bestätigen Sie, dass Sie die Datenschutzhinweise zur Kenntnis genommen haben.</p>
+          <p id="privacy-err" class="text-sm text-blush-ink" hidden>Bitte bestätige die Datenschutzhinweise.</p>
           <p class="text-sm text-ink-soft">Bei einem echten Abo besteht für Verbraucherinnen und Verbraucher grundsätzlich ein 14-tägiges <a class="text-blush-ink underline" href={url('lizenz')}>Rücktrittsrecht</a>.</p>
         </div>
 

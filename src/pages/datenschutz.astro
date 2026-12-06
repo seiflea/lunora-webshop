@@ -13,7 +13,7 @@ const sections = [
 ];
 ---
 <LegalLayout title="Datenschutzerklärung">
-  <p>Diese Datenschutzerklärung informiert Sie darüber, welche personenbezogenen Daten beim Besuch und bei der Nutzung unseres Webshops verarbeitet werden, zu welchen Zwecken das geschieht, auf welcher Rechtsgrundlage und wie lange die Daten gespeichert werden. Maßgeblich sind die Datenschutz-Grundverordnung (DSGVO) und für die Speicherung von Informationen auf Ihrem Endgerät das Telekommunikationsgesetz 2021 (TKG 2021). Bestellungen, Zahlungen und Kontaktanfragen sind auf dieser Studienwebsite simuliert.</p>
+  <p>Diese Datenschutzerklärung informiert Sie darüber, welche personenbezogenen Daten beim Besuch und bei der Nutzung unseres Webshops verarbeitet werden, zu welchen Zwecken das geschieht, auf welcher Rechtsgrundlage und wie lange die Daten gespeichert werden. Die Erklärung beschreibt den Geschäftsbetrieb, den dieser Studien-Webshop darstellt. Auf der veröffentlichten Demo bleiben die Eingaben aus Kontaktformular und Testkasse im Browser. Es werden keine Nutzerkonten angelegt, keine Anfragen versendet, keine Zahlungen ausgelöst und keine Statistikdaten übermittelt.</p>
 
   <nav class="mt-6" aria-label="Inhalt der Datenschutzerklärung">
     <ol class="list-decimal space-y-1 pl-6">
@@ -30,80 +30,95 @@ const sections = [
   <p class="mt-4">Die Angaben bezeichnen das fiktive Unternehmen im Studienprojekt. Die Musteradresse empfängt keine Nachrichten.</p>
 
   <h2 id={sections[1].id} class="scroll-mt-24">2. {sections[1].title}</h2>
-  <p>Personenbezogene Daten sind Angaben, die sich einer Person zuordnen lassen, etwa ein Name, eine E-Mail-Adresse oder eine IP-Adresse. Diese Erklärung gilt für den Webshop und die darin eingebundene Demo-App. Die Angaben zum Abo-Betrieb beschreiben das Geschäftsmodell der Übung.</p>
+  <p>Wir verarbeiten personenbezogene Daten nach den Vorgaben der Datenschutz-Grundverordnung (DSGVO). Für das Speichern und Auslesen von Informationen auf Ihrem Endgerät gilt außerdem das Telekommunikationsgesetz 2021 (TKG 2021).</p>
+  <p class="mt-4">Personenbezogene Daten sind Angaben, die sich einer Person zuordnen lassen, etwa ein Name, eine E-Mail-Adresse oder eine IP-Adresse. Diese Erklärung gilt für den Webshop und die darin eingebundene Demo-App. Die Angaben zum Abo-Betrieb beziehen sich auf das Abo-Angebot dieses Webshops.</p>
 
   <h2 id={sections[2].id} class="scroll-mt-24">3. {sections[2].title}</h2>
-  <h3>Besuch der Website und Server-Protokolle</h3>
+  <h3>3.1 Besuch der Website und Server-Protokolle</h3>
   <ul>
     <li><strong>Hosting und Verbindungsdaten.</strong> Beim Aufruf der Website erhält der Hosting-Anbieter GitHub Pages Verbindungsdaten. GitHub protokolliert und speichert die IP-Adresse der Besuchenden zu Sicherheitszwecken.</li>
     <li>GitHub kann Daten auch in den USA verarbeiten. Einzelheiten stehen in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement#international-data-transfers">Datenschutzerklärung von GitHub</a>.</li>
-    <li><strong>Zweck und Rechtsgrundlage.</strong> Die Bereitstellung und Absicherung der Website dienen dem berechtigten Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).</li>
+    <li><strong>Zweck und Rechtsgrundlage.</strong> Die Bereitstellung und Absicherung der Website dienen unserem berechtigten Interesse, die Website sicher zu betreiben (Art. 6 Abs. 1 lit. f DSGVO).</li>
   </ul>
   <p>Schriftart, Bilder und Videos werden ebenfalls über GitHub Pages ausgeliefert. Dafür sind keine externen Schrift- oder Videodienste eingebunden.</p>
 
-  <h3>Kontaktformular und Demo-Anmeldung</h3>
+  <h3>3.2 Kontaktformular und E-Mail</h3>
   <ul>
-    <li><strong>Kontaktformular in der Demo.</strong> Name, E-Mail-Adresse, Thema und Nachricht werden bei aktiviertem JavaScript im Browser verarbeitet. Sie sehen eine Bestätigung, aber es wird keine Nachricht versendet.</li>
-    <li><strong>Demo-Anmeldung.</strong> Der Vorname wird für die Begrüßung lokal im Browser gespeichert. Ein Passwort ist nicht erforderlich.</li>
-    <li><strong>Kontakt im vorgesehenen Geschäftsbetrieb.</strong> Kontaktdaten und Nachrichteninhalte würden zur Bearbeitung Ihrer Anfrage verwendet und gelöscht, sobald sie für Rückfragen nicht mehr benötigt werden.</li>
+    <li><strong>Daten und Zweck.</strong> Wenn Sie uns über das Kontaktformular oder per E-Mail kontaktieren, speichern wir die von Ihnen angegebenen Kontaktdaten und den Inhalt Ihrer Nachricht, um Ihre Anfrage zu bearbeiten und Rückfragen zu beantworten. Das Kontaktformular fragt nach Name, E-Mail-Adresse, Thema und Nachricht.</li>
     <li><strong>Rechtsgrundlage.</strong> Für vorvertragliche oder vertragliche Anfragen gilt Art. 6 Abs. 1 lit. b DSGVO. Für andere Anfragen besteht ein berechtigtes Interesse an der Bearbeitung (Art. 6 Abs. 1 lit. f DSGVO).</li>
   </ul>
-  <p>Bitte verwenden Sie in der Demo nur Beispieldaten.</p>
-
-  <h3>Bestellung und Zahlung</h3>
-  <p><strong>Testkasse.</strong></p>
+  <h3>3.3 Nutzerkonto</h3>
   <ul>
-    <li>Name, E-Mail-Adresse, Tarif und Zahlungsart werden bei aktiviertem JavaScript im Browser verarbeitet. Bitte verwenden Sie nur Beispieldaten.</li>
-    <li>Die Demo zeigt eine Bestätigung an. Sie fragt keine vollständigen Zahlungsdaten ab, hat keinen Zahlungsdienst angebunden und löst keine Zahlung aus.</li>
-    <li>Bei einem Abbruch des simulierten Bestellvorgangs wird kein Bestelldatensatz angelegt.</li>
+    <li><strong>Registrierung und Anmeldung.</strong> Für Ihr Nutzerkonto verarbeiten wir Ihren Namen, Ihre E-Mail-Adresse und einen aus Ihrem Passwort berechneten Prüfwert (Passwort-Hash).</li>
+    <li><strong>Zweck und Rechtsgrundlage.</strong> Wir verwenden diese Angaben, um Ihr Konto bereitzustellen, Ihre Anmeldung zu prüfen und Ihr Abo dem Konto zuzuordnen (Art. 6 Abs. 1 lit. b DSGVO).</li>
+    <li><strong>Pflichtangaben.</strong> Ohne E-Mail-Adresse und Passwort können Sie kein Nutzerkonto anlegen.</li>
   </ul>
-  <p class="mt-4"><strong>Vorgesehener Abo-Betrieb.</strong></p>
-  <p>Für den Abo-Abschluss, die Freischaltung und die Abrechnung wären folgende Angaben erforderlich (Art. 6 Abs. 1 lit. b DSGVO).</p>
+
+  <h3>3.4 Bestellung und Zahlung</h3>
+  <p>Bei einer Bestellung verarbeiten wir folgende Angaben.</p>
   <ul>
     <li>Name und E-Mail-Adresse</li>
     <li>Gebuchter Tarif, Beginn und Laufzeit des Abos</li>
     <li>Bestellnummer, Zahlungsstatus und erforderliche Rechnungsdaten</li>
   </ul>
   <ul>
-    <li><strong>Zahlung.</strong> Zahlungsdaten würden direkt beim externen Zahlungsdienst eingegeben. Der Shop würde nur die Angaben erhalten, die zur Zuordnung der Zahlung und zur Freischaltung des Abos nötig sind.</li>
+    <li><strong>Zweck und Rechtsgrundlage.</strong> Wir verwenden die Bestelldaten, um das Abo abzuschließen, freizuschalten und abzurechnen (Art. 6 Abs. 1 lit. b DSGVO).</li>
+    <li><strong>Zahlung.</strong> Sie geben Ihre Zahlungsdaten direkt beim externen Zahlungsdienst ein. Wir erhalten die Angaben, die wir zur Zuordnung der Zahlung und zur Freischaltung des Abos benötigen.</li>
   </ul>
-  <p>Ohne die erforderlichen Bestellangaben wäre ein Abo-Abschluss im vorgesehenen Geschäftsbetrieb nicht möglich. Die Einwilligung in die Reichweitenmessung wäre freiwillig. Es gibt keine automatisierten Entscheidungen mit rechtlicher oder vergleichbar erheblicher Wirkung.</p>
+  <p>Die genannten Bestellangaben sind für den Abo-Abschluss erforderlich. Es gibt keine automatisierten Entscheidungen mit rechtlicher oder vergleichbar erheblicher Wirkung.</p>
 
-  <h3>Zyklusangaben und Gesundheitsdaten</h3>
+  <h3>3.5 Zyklusangaben und Gesundheitsdaten</h3>
   <p>Ein persönlicher Zyklustag und die daraus abgeleitete Zyklusphase können Gesundheitsdaten nach Art. 9 DSGVO sein.</p>
   <ul>
     <li><strong>In der Demo</strong> wird der Zyklustag lokal verarbeitet, um die Phase anzuzeigen. Bitte verwenden Sie Beispieldaten.</li>
-    <li><strong>Im vorgesehenen Betrieb</strong> sollen persönliche Zyklusangaben nur nach gesonderter ausdrücklicher Einwilligung verarbeitet oder mit einem Konto synchronisiert werden (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO). Diese Einwilligung wäre jederzeit mit Wirkung für die Zukunft widerrufbar.</li>
+    <li><strong>Zweck und Rechtsgrundlage.</strong> Im Geschäftsbetrieb verarbeiten wir Ihre persönlichen Zyklusangaben, um Ihre Zyklusphase anzuzeigen und die Angaben auf Wunsch mit Ihrem Nutzerkonto zu synchronisieren. Dafür holen wir Ihre gesonderte ausdrückliche Einwilligung ein (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO). Sie können diese jederzeit mit Wirkung für die Zukunft widerrufen.</li>
   </ul>
 
   <h2 id={sections[3].id} class="scroll-mt-24">4. {sections[3].title}</h2>
+  <h3>4.1 Cookie-Arten und Einwilligung</h3>
+  <p>Cookies sind kleine Dateien, die Ihr Browser auf Ihrem Endgerät speichert. Wir verwenden folgende Arten von Cookies.</p>
+  <ul>
+    <li><strong>Notwendige Cookies.</strong> Ein Sitzungscookie sorgt dafür, dass Sie nach der Anmeldung auch beim Wechsel zwischen Seiten angemeldet bleiben.</li>
+    <li><strong>Optionale Analyse- und Statistik-Cookies.</strong> Sie helfen uns, die Nutzung des Webshops auszuwerten und das Angebot zu verbessern. Weitere Angaben finden Sie unter <a href="#webanalyse">Webanalyse</a>.</li>
+  </ul>
+  <p>Analyse- und Statistik-Cookies verwenden wir nur mit Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 165 Abs. 3 TKG 2021). Sie können diese im Cookie-Banner erteilen und später über „Cookie-Einstellungen“ in der Fußzeile widerrufen.</p>
+
+  <h3>4.2 Lokaler Browserspeicher</h3>
   <p>Die Website speichert folgende Angaben im lokalen Browserspeicher (Local Storage).</p>
   <ul>
-    <li>Vorname aus der Demo-Anmeldung für die Begrüßung</li>
     <li>Zyklustag für die Anzeige der passenden Phase</li>
     <li>Einstellungen zur Animation und Audiodeskription</li>
     <li>Auswahl im Cookie-Dialog</li>
   </ul>
+  <h3>4.3 Rechtsgrundlagen für notwendige Speicherungen</h3>
   <p>Nach <a href="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40238623/NOR40238623.pdf">§ 165 Abs. 3 TKG 2021</a> ist keine zusätzliche Einwilligung erforderlich, soweit das Speichern oder Auslesen für eine ausdrücklich gewünschte Funktion unbedingt erforderlich ist.</p>
-  <p class="mt-4">Im vorgesehenen Abo-Betrieb wäre Art. 6 Abs. 1 lit. b DSGVO die Rechtsgrundlage, soweit personenbezogene Daten für eine vertraglich vereinbarte Funktion erforderlich sind. Für persönliche Gesundheitsdaten gelten zusätzlich die oben genannten Voraussetzungen.</p>
+  <p class="mt-4">Für den Abo-Betrieb gilt Art. 6 Abs. 1 lit. b DSGVO als Rechtsgrundlage, soweit personenbezogene Daten für eine vertraglich vereinbarte Funktion erforderlich sind. Für persönliche Gesundheitsdaten gelten zusätzlich die oben genannten Voraussetzungen.</p>
 
   <h2 id={sections[4].id} class="scroll-mt-24">5. {sections[4].title}</h2>
-  <ul>
-    <li><strong>Demo.</strong> Wenn Sie „Statistik“ auswählen, protokolliert die Demo den Seitenaufruf in der Browserkonsole. Es ist kein externer Analysedienst eingebunden. Sie können Ihre Auswahl jederzeit über „Cookie-Einstellungen“ in der Fußzeile ändern.</li>
-    <li><strong>Vorgesehene Reichweitenmessung.</strong> Dafür wäre selbst gehostetes Matomo vorgesehen. Erfasst würden aufgerufene Shopseiten, Zeitpunkte und eine gekürzte IP-Adresse. Formulareingaben und Zyklusdaten wären davon ausgenommen.</li>
-    <li><strong>Einwilligung.</strong> Die Reichweitenmessung wäre freiwillig und würde erst nach Einwilligung beginnen (Art. 6 Abs. 1 lit. a DSGVO und § 165 Abs. 3 TKG 2021).</li>
-  </ul>
+  <p>Wir setzen Webanalyse-Tools ein, um die Nutzung unseres Webshops auszuwerten.</p>
+  <h3>5.1 Reichweitenmessung</h3>
+  <p>Dabei verarbeiten wir Informationen wie die aufgerufenen Seiten, den Zeitpunkt des Aufrufs und eine gekürzte IP-Adresse. Formulareingaben und Zyklusdaten sind davon ausgenommen.</p>
+  <p class="mt-4">Wir verarbeiten die Rohdaten in pseudonymisierter Form. Für die Auswertung fassen wir sie zu anonymisierten Statistiken zusammen, aus denen sich keine einzelnen Personen erkennen lassen.</p>
+  <h3>5.2 Einwilligung und Widerruf</h3>
+  <p>Die Reichweitenmessung ist freiwillig und beginnt erst nach Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 165 Abs. 3 TKG 2021). Sie können Ihre Einwilligung jederzeit über „Cookie-Einstellungen“ in der Fußzeile widerrufen.</p>
 
   <h2 id={sections[5].id} class="scroll-mt-24">6. {sections[5].title}</h2>
+  <h3>6.1 Technische Daten</h3>
   <ul>
     <li><strong>IP-Protokolle.</strong> Die <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">Dokumentation zu GitHub Pages</a> nennt keine konkrete Aufbewahrungsfrist.</li>
+    <li><strong>Anmeldesitzung.</strong> Das Sitzungscookie verliert beim Abmelden oder beim Ablauf der Sitzung seine Funktion.</li>
     <li><strong>Browserspeicher.</strong> Demo-Eingaben und Einstellungen, die lokal gespeichert werden, bleiben im Browser, bis Sie die Website-Daten löschen.</li>
-    <li><strong>Kontakt und Vertragsdaten im vorgesehenen Betrieb.</strong> Anfragen würden bis zum Abschluss der Bearbeitung einschließlich etwaiger Rückfragen gespeichert. Vertragsdaten würden so lange aufbewahrt, wie sie zur Abwicklung erforderlich sind.</li>
-    <li><strong>Rechnungen.</strong> Steuerlich relevante Unterlagen wären gemäß <a href="https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR12057374/NOR12057374.pdf">§ 132 BAO</a> grundsätzlich sieben Jahre aufzubewahren (Art. 6 Abs. 1 lit. c DSGVO).</li>
-    <li><strong>Webanalyse im vorgesehenen Betrieb.</strong> Die Matomo-Rohdaten würden nach 90 Tagen gelöscht.</li>
+    <li><strong>Webanalyse.</strong> Wir löschen die Rohdaten der Webanalyse nach 90 Tagen.</li>
+  </ul>
+  <h3>6.2 Anfragen, Nutzerkonten und Abos</h3>
+  <ul>
+    <li><strong>Nutzerkonto.</strong> Wir speichern Ihre Kontodaten, solange Ihr Konto besteht. Bei Löschung des Kontos entfernen wir die Kontodaten. Daten, für die eine gesetzliche Aufbewahrungspflicht gilt, speichern wir bis zum Ablauf dieser Frist.</li>
+    <li><strong>Kontakt und Vertragsdaten.</strong> Wir speichern Anfragen bis zum Abschluss der Bearbeitung einschließlich etwaiger Rückfragen. Vertragsdaten bewahren wir so lange auf, wie sie zur Abwicklung erforderlich sind.</li>
+    <li><strong>Rechnungen.</strong> Steuerlich relevante Unterlagen bewahren wir gemäß <a href="https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR12057374/NOR12057374.pdf">§ 132 BAO</a> grundsätzlich sieben Jahre auf (Art. 6 Abs. 1 lit. c DSGVO).</li>
   </ul>
 
   <h2 id={sections[6].id} class="scroll-mt-24">7. {sections[6].title}</h2>
+  <h3>7.1 Rechte bei der Datenverarbeitung</h3>
   <p>Unter den gesetzlichen Voraussetzungen stehen Ihnen folgende Rechte zu.</p>
   <ul>
     <li>Auskunft über Ihre personenbezogenen Daten (Art. 15 DSGVO)</li>
@@ -114,8 +129,9 @@ const sections = [
     <li>Widerspruch gegen eine Verarbeitung auf Grundlage berechtigter Interessen (Art. 21 DSGVO)</li>
     <li>Widerruf Ihrer Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)</li>
   </ul>
-  <p>Sie können sich außerdem bei der <a href="https://dsb.gv.at/eingabe-an-die-dsb/beschwerde">Österreichischen Datenschutzbehörde</a>, Barichgasse 40–42, 1030 Wien, beschweren.</p>
+  <h3>7.2 Beschwerde bei der Datenschutzbehörde</h3>
+  <p>Sollten Sie der Ansicht sein, dass die Verarbeitung Ihrer Daten gegen datenschutzrechtliche Bestimmungen verstößt, haben Sie das Recht, Beschwerde bei der zuständigen Aufsichtsbehörde (<a href="https://dsb.gv.at/eingabe-an-die-dsb/beschwerde">Österreichische Datenschutzbehörde (DSB)</a>, Barichgasse 40–42, 1030 Wien) einzulegen.</p>
 
   <h2 id={sections[7].id} class="scroll-mt-24">8. {sections[7].title}</h2>
-  <p><time datetime="2026-12-06">6. Dezember 2026</time></p>
+  <p>Diese Datenschutzerklärung ist auf dem Stand <time datetime="2026-12-06">6. Dezember 2026</time>. Wir behalten uns vor, diese Datenschutzerklärung im Einklang mit Änderungen unseres Angebots oder der rechtlichen Rahmenbedingungen anzupassen.</p>
 </LegalLayout>

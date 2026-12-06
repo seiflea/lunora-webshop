@@ -14,7 +14,7 @@ param(
   [ValidateSet('recordings', 'google', 'windows')][string]$Engine = 'recordings',
   [string]$RecordingsDir = 'media\audiodeskription\my recordings',
   # eine Aufnahme pro Beschreibung, in derselben Reihenfolge wie in der VTT-Datei
-  [string[]]$RecordingNames = @('Startseite.m4a', 'demo app.m4a', 'menstruation.m4a', 'lebensmittel.m4a', 'rezept.m4a', 'preise.m4a'),
+  [string[]]$RecordingNames = @('New Recording 29 copy.m4a', 'New Recording 30.m4a', 'New Recording 31.m4a', 'New Recording 32.m4a', 'New Recording 33.m4a', 'New Recording 34.m4a'),
   [string]$GoogleVoice = 'de-DE-Neural2-C',
   [string]$Lang = 'de',
   [double]$MusicVolume = 0.35
@@ -58,7 +58,7 @@ if ($Engine -eq 'recordings') {
     if ([string]::IsNullOrWhiteSpace($name)) { return }   # Satz bewusst auslassen
     $src = Join-Path $recDir $name
     if (-not (Test-Path $src)) { throw "Aufnahme fehlt: $src" }
-    $clean = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=7'
+    $clean = 'silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.05,areverse,highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=7'
     & $Ffmpeg -hide_banner -loglevel error -y -i $src -af $clean -ar 48000 -ac 1 $wav
     if ($LASTEXITCODE -ne 0) { throw "ffmpeg konnte $src nicht verarbeiten" }
   }

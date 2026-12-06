@@ -3,7 +3,7 @@
 Fiktiver Webshop für eine App, die Ernährung an die Zyklusphase anpasst. Statische Website,
 alle Prozesse (Login, Checkout, Kontakt, Analyse) sind simuliert.
 
-**Live:** https://seiflea.github.io/intune-webshop/
+**Live:** https://seiflea.github.io/lunora-webshop/
 
 **Tech-Stack:** [Astro](https://astro.build) 5 (statische Seiten) · Tailwind CSS v4 · Schrift „Outfit“ lokal über Fontsource
 

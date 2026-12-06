@@ -1,17 +1,17 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
-import LegalPlaceholder from '../components/LegalPlaceholder.astro';
+import { site } from '../data/site';
 ---
 <LegalLayout title="Erklärung zur Barrierefreiheit">
-  {/*
-    Hier den selbst verfassten Erklärungstext einfügen. Für die Abschnitte
-    h2-Überschriften verwenden.
+  <p>Die {site.brand} GmbH ist bemüht, ihren Webshop barrierefrei zugänglich zu machen. Dabei orientieren wir uns an den Web Content Accessibility Guidelines (WCAG) 2.2 auf Konformitätsstufe AA.</p>
+  <p class="mt-4">Diese Erklärung gilt für den <a href="https://seiflea.github.io/lunora-webshop/">Webshop von {site.brand}</a> einschließlich der Demo-App und des simulierten Bestellvorgangs.</p>
 
-    Geltungsbereich: Webshop, Bestellablauf und Demo-App benennen.
-    Stand der Vereinbarkeit: WCAG 2.2 AA als Prüfbasis und den belegten Stand angeben.
-    Bekannte Barrieren: betroffene Seiten, konkrete Probleme und ggf. Alternativen nennen.
-    Erstellung und Prüfung: Datum, getestete Seiten, Werkzeuge und Prüfumfang angeben.
-    Feedback: einen erreichbaren Kontaktweg angeben. Das Demo-Formular versendet nichts.
-  */}
-  <LegalPlaceholder what="Barrierefreiheitserklärung" />
+  <h2>Stand der Vereinbarkeit mit den Anforderungen</h2>
+  <p>In den bisher geprüften Bereichen sind keine Barrieren bekannt. Eine vollständige Prüfung nach WCAG 2.2 auf Konformitätsstufe AA steht noch aus.</p>
+
+  <h2>Erstellung der Erklärung</h2>
+  <p>Diese Erklärung wurde am <time datetime="2026-12-06">6. Dezember 2026</time> auf Grundlage einer Selbstprüfung erstellt. Dabei kamen WAVE, axe-core und Tastaturtests zum Einsatz. Die Prüfungen umfassten auch die Darstellung auf schmalen Bildschirmen, den simulierten Bestellvorgang und die Bedienung der Demo-App.</p>
+
+  <h2>Feedback und Kontakt</h2>
+  <p>Für Rückmeldungen zur Barrierefreiheit ist im Studienprojekt die Musteradresse <span class="break-words">{site.email}</span> angegeben. Die Adresse dient zur Veranschaulichung und empfängt keine Nachrichten.</p>
 </LegalLayout>

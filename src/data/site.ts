@@ -6,6 +6,8 @@ export const site = {
   tagline: 'Essen im Takt deines Zyklus',
   company: 'Lunora Nourished GmbH (fiktiv)',
   city: 'Wien',
+  address: 'Fantasiestraße 3, 1010 Wien, Österreich',
+  email: 'kontakt@lunora-nourished.example',
 };
 
 /** Pfad inkl. Base-URL (nötig für GitHub Pages unter /<repo>/) */

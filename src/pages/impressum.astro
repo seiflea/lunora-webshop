@@ -1,7 +1,20 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
-import LegalPlaceholder from '../components/LegalPlaceholder.astro';
+import { site } from '../data/site';
 ---
 <LegalLayout title="Impressum">
-  <LegalPlaceholder what="Impressum" />
+  <h2>Medieninhaberin und Diensteanbieterin</h2>
+  <address class="break-words not-italic">
+    <strong>{site.company}</strong><br />
+    {site.address}<br />
+    Sitz: {site.city}, Österreich<br />
+    E-Mail: {site.email}
+  </address>
+
+  <p class="mt-4"><strong>Unternehmensgegenstand:</strong> Entwicklung und Vertrieb einer browserbasierten Software zur zyklusbezogenen Planung der Ernährung und zur Erstellung von Einkaufslisten.</p>
+
+  <p class="mt-4"><strong>Zweck der Website:</strong> Entwicklung einer Web-App im Rahmen eines Studienprojekts zur korrekten Umsetzung der Themengebiete Barrierefreiheit, Urheberrecht, Marke, Lizenz, Datenschutz und Gewerbe. Über den Webshop werden keine kostenpflichtigen Verträge abgeschlossen.</p>
+
+  <h2>Angaben zum fiktiven Unternehmen</h2>
+  <p>Die Lunora Nourished GmbH ist ein fiktives Unternehmen. Es bestehen keine tatsächliche Firmenbucheintragung, keine Umsatzsteuer-Identifikationsnummer und keine Gewerbeberechtigung für dieses Modellunternehmen.</p>
 </LegalLayout>

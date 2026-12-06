@@ -9,7 +9,7 @@ const sizes = [7, 5.5, 8.5, 6, 7.5, 5.5, 8, 6.5, 5.5, 7];
 const offsets = [1.5, -1, 0, 2.5, -1.5, 1, -0.5, 2, -2, 0.5];
 const depths = [18, 10, 24, 12, 20, 8, 22, 14, 9, 16];
 ---
-<ul class="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-10 sm:gap-x-10" aria-label={`Empfohlene Lebensmittel: ${phase.name}`}>
+<ul class="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-10 sm:gap-x-10">
   {phase.foods.map((f, i) => (
     <li style={`translate: 0 ${offsets[i % 10]}rem`}>
       <div data-depth={depths[i % 10]} class="bubble transition-transform duration-300 ease-out will-change-transform">

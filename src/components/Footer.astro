@@ -8,7 +8,7 @@ import { site, url, legalNav } from '../data/site';
       <p class="flex items-center gap-2 text-lg font-semibold"><Logo size={28} /> {site.brand}</p>
       <p class="mt-2 max-w-sm text-ink-soft">{site.tagline}. Studentisches Praxisbeispiel. Alle Prozesse sind simuliert.</p>
     </div>
-    <nav aria-label="Rechtliches">
+    <nav>
       <h2 class="font-semibold">Rechtliches</h2>
       <ul class="mt-3 space-y-2">
         {legalNav.map((l) => <li><a class="text-ink-soft underline-offset-2 hover:text-ink hover:underline" href={url(l.href)}>{l.label}</a></li>)}

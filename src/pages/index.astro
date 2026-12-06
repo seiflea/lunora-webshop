@@ -33,7 +33,7 @@ const features = [
     <div>
     <!-- Überschriften-Gliederung: H1 > H2 (unsichtbar) > H3 je Phase -->
     <h2 id="phases-h" class="sr-only">Die vier Zyklusphasen</h2>
-    <ul class="grid grid-cols-2 gap-4" aria-labelledby="phases-h">
+    <ul class="grid grid-cols-2 gap-4">
       {phases.map((p, i) => (
         <li class={`rounded-card p-5 shadow-soft ${tintBg[p.tint]} ${i % 2 ? 'translate-y-6' : ''}`}>
           <img src={url(`media/emoji/${p.icon}.png`)} alt="" width="256" height="256" class="size-14 drop-shadow-md" />
@@ -51,7 +51,7 @@ const features = [
   </section>
 
   <!-- Features -->
-  <section class="container-page py-12" aria-labelledby="features-h">
+  <section class="container-page py-12">
     <h2 id="features-h" class="text-3xl font-semibold">So funktioniert’s</h2>
     <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {features.map((f) => (
@@ -65,7 +65,7 @@ const features = [
   </section>
 
   <!-- Video (Aufgabe 2: Video + Musik) -->
-  <section class="container-page py-12" aria-labelledby="media-h">
+  <section class="container-page py-12">
     <div class="card grid items-center gap-8 p-6 md:grid-cols-[1fr_1.6fr] md:p-10">
       <div>
         <h2 id="media-h" class="text-3xl font-semibold">{site.brand} in 40 Sekunden</h2>
@@ -108,7 +108,7 @@ const features = [
   </section>
 
   <!-- Preise -->
-  <section class="container-page py-12" aria-labelledby="price-h">
+  <section class="container-page py-12">
     <h2 id="price-h" class="text-3xl font-semibold">Wähle deinen Plan</h2>
     <ul class="mt-8 grid gap-5 md:grid-cols-3">
       {plans.map((p) => (

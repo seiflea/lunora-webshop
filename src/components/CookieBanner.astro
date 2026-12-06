@@ -6,15 +6,16 @@ import { url } from '../data/site';
      - Escape schließt ohne zu speichern (Banner erscheint beim nächsten Seitenaufruf erneut)
      - nach der Auswahl kehrt der Fokus zum auslösenden Element zurück
      Speichert die Auswahl in localStorage, lädt kein echtes Tracking. -->
-<dialog id="cookie-banner" aria-labelledby="cookie-title"
+<dialog id="cookie-banner" aria-labelledby="cookie-title" aria-describedby="cookie-desc"
      class="cookie-dialog m-auto mb-4 w-[calc(100%-1.5rem)] max-w-2xl rounded-card bg-white p-6 text-ink shadow-soft ring-1 ring-ink/5 sm:mb-auto sm:p-8">
   <h2 id="cookie-title" tabindex="-1" class="flex items-center gap-2 text-xl font-semibold outline-none"><img src={url("media/emoji/cookie.png")} alt="" width="256" height="256" class="size-8" /> Cookie-Einstellungen</h2>
-  <p class="mt-2 text-ink-soft">
+  <p id="cookie-desc" class="mt-2 text-ink-soft">
     Ihre Auswahl bleibt in diesem Browser gespeichert. Wenn Sie „Statistik“ zulassen, protokolliert die Demo den Seitenaufruf nur in der Browserkonsole. Details finden Sie in der <a class="text-blush-ink underline" href={url('datenschutz')}>Datenschutzerklärung</a>.
   </p>
   <form id="cookie-form" class="mt-4 space-y-2">
     <label class="flex items-center gap-3">
-      <input type="checkbox" checked disabled class="size-5 accent-ink" />
+      <!-- aria-disabled statt disabled: bleibt per Tab erreichbar, damit Screenreader „immer aktiv“ vorlesen -->
+      <input type="checkbox" name="necessary" checked aria-disabled="true" class="size-5 accent-ink opacity-60" />
       <span>Notwendig <span class="text-ink-soft">(immer aktiv)</span></span>
     </label>
     <label class="flex items-center gap-3">
@@ -67,6 +68,10 @@ import { url } from '../data/site';
       const mode = b.dataset.consent;
       save(mode === 'all' ? true : mode === 'selection' ? stats.checked : false);
     }));
+  // „Notwendig“ lässt sich nicht abwählen
+  const necessary = form.elements.namedItem('necessary') as HTMLInputElement;
+  necessary.addEventListener('click', (e) => e.preventDefault());
+
   // Escape: schließen ohne Speichern, Fokus zurück
   dialog.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
 

@@ -39,6 +39,10 @@ Diese Inhalte sind auf der Website als „✍️ Platzhalter“ markiert und wer
 
 > KI (Claude) wurde ausschließlich für technische Teile verwendet: Projekt-Setup, HTML/CSS/JS-Umsetzung,
 > responsive Layout, technische Barrierefreiheitsmaßnahmen, gemockte Prozesse (Login, Checkout,
-> Kontaktformular, Cookie-Banner), Demo-Daten sowie GitHub-Pages-Deployment. Sämtliche rechtlichen Inhalte
+> Kontaktformular, Cookie-Banner), Demo-Daten, die automatisierte Aufnahme und Bearbeitung des Demo-Videos
+> sowie GitHub-Pages-Deployment. Das Logo (SVG) hat Claude nach meinen Gestaltungsvorgaben (minimalistische
+> Blume, nur Rosa- und Grüntöne) umgesetzt. Die Animation der Bewegungsmarke hat ChatGPT auf Basis dieses
+> Logos und meines Prompts zu Bewegungsablauf, Farben und Proportionen erzeugt. Markenkonzept, Bedeutung der
+> Marken, Markenrecherche und Nizza-Klassen stammen von mir. Sämtliche rechtlichen Inhalte
 > (Barrierefreiheitserklärung, Marken & Nizza-Klassen, Lizenz, Datenschutzerklärung, Impressum,
 > Urheberrechts-/Lizenzdokumentation der Medien) wurden selbstständig verfasst.

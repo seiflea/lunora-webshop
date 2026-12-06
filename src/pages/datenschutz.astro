@@ -7,7 +7,6 @@ const sections = [
   { id: 'datenverarbeitung', title: 'Verarbeitung personenbezogener Daten' },
   { id: 'cookies', title: 'Cookies und lokaler Browserspeicher' },
   { id: 'webanalyse', title: 'Webanalyse' },
-  { id: 'empfaenger', title: 'Empfänger und Übermittlung in andere Länder' },
   { id: 'speicherdauer', title: 'Speicherdauer und Löschung' },
   { id: 'rechte', title: 'Ihre Rechte' },
   { id: 'aktualitaet', title: 'Aktualität' },
@@ -26,7 +25,7 @@ const sections = [
   <address class="break-words not-italic">
     {site.company}<br />
     {site.address}<br />
-    E-Mail: {site.email}
+    <strong>E-Mail-Adresse:</strong> <a href={`mailto:${site.email}`}>{site.email}</a>
   </address>
   <p class="mt-4">Die Angaben bezeichnen das fiktive Unternehmen im Studienprojekt. Die Musteradresse empfängt keine Nachrichten.</p>
 
@@ -37,6 +36,7 @@ const sections = [
   <h3>Besuch der Website und Server-Protokolle</h3>
   <ul>
     <li><strong>Hosting und Verbindungsdaten.</strong> Beim Aufruf der Website erhält der Hosting-Anbieter GitHub Pages Verbindungsdaten. GitHub protokolliert und speichert die IP-Adresse der Besuchenden zu Sicherheitszwecken.</li>
+    <li>GitHub kann Daten auch in den USA verarbeiten. Einzelheiten stehen in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement#international-data-transfers">Datenschutzerklärung von GitHub</a>.</li>
     <li><strong>Zweck und Rechtsgrundlage.</strong> Die Bereitstellung und Absicherung der Website dienen dem berechtigten Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).</li>
   </ul>
   <p>Schriftart, Bilder und Videos werden ebenfalls über GitHub Pages ausgeliefert. Dafür sind keine externen Schrift- oder Videodienste eingebunden.</p>
@@ -96,12 +96,6 @@ const sections = [
 
   <h2 id={sections[5].id} class="scroll-mt-24">6. {sections[5].title}</h2>
   <ul>
-    <li><strong>Hosting.</strong> GitHub erhält beim Aufruf der Website Verbindungsdaten. GitHub beschreibt in seiner <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement#international-data-transfers">Datenschutzerklärung</a>, dass die Verarbeitung auch in den USA erfolgen kann. GitHub nennt dort das EU-US Data Privacy Framework und Standardvertragsklauseln als mögliche Grundlagen für internationale Übermittlungen.</li>
-    <li><strong>Vorgesehener Geschäftsbetrieb.</strong> Als Empfänger kämen Hosting- und E-Mail-Dienstleister für den Betrieb und die Kommunikation sowie ein Zahlungsdienstleister für die Zahlungsabwicklung in Betracht.</li>
-  </ul>
-
-  <h2 id={sections[6].id} class="scroll-mt-24">7. {sections[6].title}</h2>
-  <ul>
     <li><strong>IP-Protokolle.</strong> Die <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">Dokumentation zu GitHub Pages</a> nennt keine konkrete Aufbewahrungsfrist.</li>
     <li><strong>Browserspeicher.</strong> Demo-Eingaben und Einstellungen, die lokal gespeichert werden, bleiben im Browser, bis Sie die Website-Daten löschen.</li>
     <li><strong>Kontakt und Vertragsdaten im vorgesehenen Betrieb.</strong> Anfragen würden bis zum Abschluss der Bearbeitung einschließlich etwaiger Rückfragen gespeichert. Vertragsdaten würden so lange aufbewahrt, wie sie zur Abwicklung erforderlich sind.</li>
@@ -109,7 +103,7 @@ const sections = [
     <li><strong>Webanalyse im vorgesehenen Betrieb.</strong> Die Matomo-Rohdaten würden nach 90 Tagen gelöscht.</li>
   </ul>
 
-  <h2 id={sections[7].id} class="scroll-mt-24">8. {sections[7].title}</h2>
+  <h2 id={sections[6].id} class="scroll-mt-24">7. {sections[6].title}</h2>
   <p>Unter den gesetzlichen Voraussetzungen stehen Ihnen folgende Rechte zu.</p>
   <ul>
     <li>Auskunft über Ihre personenbezogenen Daten (Art. 15 DSGVO)</li>
@@ -122,6 +116,6 @@ const sections = [
   </ul>
   <p>Sie können sich außerdem bei der <a href="https://dsb.gv.at/eingabe-an-die-dsb/beschwerde">Österreichischen Datenschutzbehörde</a>, Barichgasse 40–42, 1030 Wien, beschweren.</p>
 
-  <h2 id={sections[8].id} class="scroll-mt-24">9. {sections[8].title}</h2>
+  <h2 id={sections[7].id} class="scroll-mt-24">8. {sections[7].title}</h2>
   <p><time datetime="2026-12-06">6. Dezember 2026</time></p>
 </LegalLayout>

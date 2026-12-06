@@ -1,4 +1,4 @@
-# InTune – Webshop (Praxisbeispiel Daten- und Informatikrecht)
+# Lunora Nourished – Webshop (Praxisbeispiel Daten- und Informatikrecht)
 
 Fiktiver Webshop für eine App, die Ernährung an die Zyklusphase anpasst. Statische Website,
 alle Prozesse (Login, Checkout, Kontakt, Analyse) sind simuliert.
@@ -18,8 +18,8 @@ selbst werden eigenständig verfasst (siehe [KI-Verwendung.md](KI-Verwendung.md)
 
 | | |
 |---|---|
-| Marke / Name | **InTune** (Wortmarke), Bildmarke: minimalistische Blume mit vier Blütenblättern in Rosa- und Grüntönen |
-| Unternehmen | InTune GmbH (fiktiv), Sitz Wien |
+| Marke / Name | **Lunora Nourished** (Wortmarke), Bildmarke: minimalistische Blume mit vier Blütenblättern in Rosa- und Grüntönen |
+| Unternehmen | Lunora Nourished GmbH (fiktiv), Sitz Wien |
 | Produkt | App, die zur aktuellen Zyklusphase Lebensmittel, Rezepte und Mikro-/Makronährstoffe vorschlägt; Wochenplaner und Einkaufsliste |
 | Zielgruppe | menstruierende Personen, ca. 18–45, ernährungsbewusst |
 | Inhalte | Ernährungsempfehlungen, Nährwertangaben und Tagesrichtwerte (Demo-Werte, nicht fachlich geprüft) |
@@ -72,7 +72,7 @@ Hinweis: Die Website setzt **keine Cookies im technischen Sinn**, sondern nutzt 
 | Schriftart „Outfit“ | Fontsource (`@fontsource-variable/outfit`), Outfit Project Authors | SIL Open Font License 1.1 |
 | Logo / Bildmarke | eigene Gestaltung (SVG) | – |
 | Texte (Werbetexte, Rezeptnamen, Nährwerte) | erstellt mit KI-Unterstützung, siehe KI-Verwendung.md | – |
-| Video „InTune in 40 Sekunden“ | automatisierte Bildschirmaufnahme der eigenen Website (Skript `scripts/record-video.mjs`, KI-erstellt), zeigt auch Fluent Emojis und Schrift „Outfit“ | – |
+| Video „Lunora Nourished in 40 Sekunden“ | automatisierte Bildschirmaufnahme der eigenen Website (Skript `scripts/record-video.mjs`, KI-erstellt), zeigt auch Fluent Emojis und Schrift „Outfit“ | – |
 | Sprachspur der Audiodeskription | eigene Sprachaufnahmen der Betreiberin (6 Sätze), geschnitten und lautstärkeangeglichen mit `scripts/make-audio-description.ps1`; Rohaufnahmen liegen nicht im Repo | eigenes Werk |
 | Musik (Tonspur des Videos) | von der Betreiberin ausgewählt, Datei `sub_clair-soft-ambient-634887.mp3` | **selbst ergänzen** |
 
@@ -88,7 +88,7 @@ Hinweis: Die Website setzt **keine Cookies im technischen Sinn**, sondern nutzt 
 - Per Tastatur geprüft: Skip-Link, mobiles Menü, Cookie-Einstellungen, Videowiedergabe und -pause, Kontaktformular, Demo-Anmeldung, Zyklusregler, Rezeptkarussell und simulierte Kasse.
 - WAVE meldete am 3. Dezember 2026 für alle 12 veröffentlichten Seiten je 0 Fehler und 0 Kontrastfehler. Hinweise: Startseite 17, Demo-App 17, Preise 2, übrige Seiten je 1. Diese Ergebnisse beziehen sich auf den Stand auf GitHub Pages vor den lokalen Änderungen.
 - Der Accessibility Tree wurde stichprobenartig geprüft. Eine Prüfung der Sprachausgabe mit einem Screenreader steht aus. Die Ergebnisse belegen keine vollständige WCAG-2.2-AA-Konformität.
-- Video: Steuerelemente, kein Autoplay, deutsche Untertitel (`.vtt`), ausklappbare Textbeschreibung und **Audiodeskription** (WCAG 1.2.5): Schalter „Audiodeskription einschalten“ wechselt auf eine Fassung, in der eine Stimme die Handlung beschreibt (Text: `intune-demo.descriptions.de.vtt`)
+- Video: Steuerelemente, kein Autoplay, deutsche Untertitel (`.vtt`), ausklappbare Textbeschreibung und **Audiodeskription** (WCAG 1.2.5): Schalter „Audiodeskription einschalten“ wechselt auf eine Fassung, in der eine Stimme die Handlung beschreibt (Text: `lunora-demo.descriptions.de.vtt`)
 - Für das Demo-Video mit Musikspur fehlt eine synchronisierte Audiodeskription (WCAG 2.2, Erfolgskriterium 1.2.5).
 
 ### Wo die Rechtstexte hingehören

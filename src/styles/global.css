@@ -131,7 +131,10 @@ body {
    wichtig bei 320 px Breite (WCAG 1.4.10) und vergrößerten Textabständen (WCAG 1.4.12) */
 h1, h2, h3, h4, legend, summary, .chip {
   overflow-wrap: break-word;
-  hyphens: auto;
+}
+/* Silbentrennung nur auf schmalen Bildschirmen, am Desktop unnötig */
+@media (max-width: 40rem) {
+  h1, h2, h3, h4, legend, summary, .chip { hyphens: auto; }
 }
 main p, main li, main dd, main dt, main label, main a, main button {
   overflow-wrap: break-word;

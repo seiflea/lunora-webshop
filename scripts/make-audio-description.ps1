@@ -1,9 +1,9 @@
 # Erzeugt die Audiodeskription (WCAG 1.2.5) fuer das Demo-Video:
-#  1. liest die Beschreibungen aus public/media/video/intune-demo.descriptions.de.vtt
+#  1. liest die Beschreibungen aus public/media/video/lunora-demo.descriptions.de.vtt
 #  2. holt jeden Satz als WAV - aus eigenen Sprachaufnahmen (-Engine recordings, Standard),
 #     mit Google Cloud Text-to-Speech (-Engine google) oder einer Windows-Stimme (-Engine windows)
 #  3. mischt die Saetze zeitgenau ueber die (leiser gestellte) Musik
-#  Ergebnis: public/media/video/intune-demo-ad.mp4
+#  Ergebnis: public/media/video/lunora-demo-ad.mp4
 #
 # Nutzung (PowerShell):
 #   .\scripts\make-audio-description.ps1 -Ffmpeg "C:\...\ffmpeg.exe"
@@ -22,9 +22,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root   = Split-Path -Parent $PSScriptRoot
-$vtt    = Join-Path $root 'public\media\video\intune-demo.descriptions.de.vtt'
-$video  = Join-Path $root 'public\media\video\intune-demo.mp4'
-$outMp4 = Join-Path $root 'public\media\video\intune-demo-ad.mp4'
+$vtt    = Join-Path $root 'public\media\video\lunora-demo.descriptions.de.vtt'
+$video  = Join-Path $root 'public\media\video\lunora-demo.mp4'
+$outMp4 = Join-Path $root 'public\media\video\lunora-demo-ad.mp4'
 $work   = Join-Path $root 'media\audiodeskription'
 New-Item -ItemType Directory -Force $work | Out-Null
 
@@ -53,8 +53,10 @@ if ($Engine -eq 'recordings') {
   $script:recIndex = 0
   $synthesize = {
     param($text, $wav)
-    $src = Join-Path $recDir $RecordingNames[$script:recIndex]
+    $name = $RecordingNames[$script:recIndex]
     $script:recIndex++
+    if ([string]::IsNullOrWhiteSpace($name)) { return }   # Satz bewusst auslassen
+    $src = Join-Path $recDir $name
     if (-not (Test-Path $src)) { throw "Aufnahme fehlt: $src" }
     $clean = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=7'
     & $Ffmpeg -hide_banner -loglevel error -y -i $src -af $clean -ar 48000 -ac 1 $wav
@@ -108,7 +110,9 @@ $n = 0
 foreach ($c in $cues) {
   $n++
   $wav = Join-Path $work ("cue-{0}.wav" -f $n)
+  if (Test-Path $wav) { Remove-Item $wav }
   & $synthesize $c.Text $wav
+  if (-not (Test-Path $wav)) { Write-Host ("  {0}. ausgelassen (keine Aufnahme)  {1}" -f $n, $c.Text); continue }
   $dur = [double]::Parse((& $ffprobe -v error -show_entries format=duration -of csv=p=0 $wav).Trim(), [Globalization.CultureInfo]::InvariantCulture)
   $slot = $c.End - $c.Start
   $flag = if ($dur -gt $slot) { '  <-- zu lang, Text kuerzen!' } else { '' }
@@ -117,6 +121,7 @@ foreach ($c in $cues) {
 }
 
 # --- Mischen: Musik leiser, Saetze zeitgenau darueber
+$cues = @($cues | Where-Object { $_.PSObject.Properties['Wav'] })
 $ffArgs = @('-y', '-i', $video)
 foreach ($c in $cues) { $ffArgs += @('-i', $c.Wav) }
 $filter = "[0:a]aresample=48000,aformat=channel_layouts=stereo,volume=$MusicVolume[m];"

@@ -3,7 +3,7 @@
 //
 // Nutzung:  npm run dev   (in einem zweiten Terminal)
 //           node scripts/record-video.mjs [baseUrl] [pfad/zu/ffmpeg]
-// Ausgabe:  public/media/video/intune-demo.mp4 und intune-demo-poster.jpg
+// Ausgabe:  public/media/video/lunora-demo.mp4 und lunora-demo-poster.jpg
 //
 // Musik einmischen (nachdem sie ausgewählt wurde):
 //   node scripts/record-video.mjs --music pfad/zur/musik.mp3 [pfad/zu/ffmpeg]
@@ -14,8 +14,8 @@ import { mkdirSync, renameSync, rmSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
 const OUT_DIR = 'public/media/video';
-const MP4 = path.join(OUT_DIR, 'intune-demo.mp4');
-const POSTER = path.join(OUT_DIR, 'intune-demo-poster.jpg');
+const MP4 = path.join(OUT_DIR, 'lunora-demo.mp4');
+const POSTER = path.join(OUT_DIR, 'lunora-demo-poster.jpg');
 const W = 1280, H = 720;
 
 const args = process.argv.slice(2);

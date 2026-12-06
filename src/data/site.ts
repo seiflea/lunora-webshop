@@ -2,9 +2,9 @@
 // ACHTUNG: Name ist ein ARBEITSTITEL. Vor Abgabe Markenrecherche
 // (EUIPO eSearch, TMview, Madrid Monitor) selbst durchführen und ggf. ersetzen.
 export const site = {
-  brand: 'InTune',
+  brand: 'Lunora Nourished',
   tagline: 'Essen im Takt deines Zyklus',
-  company: 'InTune GmbH (fiktiv)',
+  company: 'Lunora Nourished GmbH (fiktiv)',
   city: 'Wien',
 };
 

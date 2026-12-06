@@ -1,15 +1,14 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
-import LegalPlaceholder from '../components/LegalPlaceholder.astro';
 import { url } from '../data/site';
 // Tabelle aller eingesetzten Medien. Neue Einträge hier ergänzen.
 const media = [
   { medium: 'Schriftart „Outfit“', typ: 'Schriftart', quelle: 'Outfit Fonts, eingebunden über Fontsource', quelleUrl: 'https://github.com/Outfitio/Outfit-Fonts', urheber: 'Copyright 2021 The Outfit Project Authors', lizenz: 'SIL Open Font License 1.1', lizenzUrl: url('media/fonts/OFL-outfit.txt'), ort: 'gesamte Website' },
   { medium: 'Fluent Emoji 3D', typ: 'Grafik (PNG)', quelle: 'Microsoft Fluent Emoji', quelleUrl: 'https://github.com/microsoft/fluentui-emoji', urheber: 'Copyright (c) Microsoft Corporation.', lizenz: 'MIT-Lizenz', lizenzUrl: url('media/emoji/LICENSE-fluentui-emoji.txt'), ort: 'Webshop, Demo-App und Demo-Video' },
   { medium: 'Logo und Favicon', typ: 'Grafik (SVG)', quelle: 'Projektgrafik nach Gestaltungsvorgaben der Betreiberin, mit KI-Unterstützung umgesetzt', ort: 'Header, Favicon' },
-  { medium: 'Demo-Video und Vorschaubild', typ: 'Video, Bild und Untertitel', quelle: 'Automatisierte Bildschirmaufnahme mit Playwright. Im Bild erscheinen unter anderem Fluent Emoji und Outfit.', ort: 'Startseite' },
+  { medium: 'Demo-Video und Vorschaubild', typ: 'Video, Bild und Untertitel', quelle: 'Automatisierte Bildschirmaufnahme mit Playwright. Im Bild erscheinen unter anderem Fluent Emoji und Outfit.', urheber: 'Konzept und Szenenauswahl: Lea Seifried', ort: 'Startseite' },
   { medium: '„Soft Ambient“', typ: 'Musik', quelle: 'Pixabay, Track 634887', quelleUrl: 'https://pixabay.com/music/ambient-soft-ambient-634887/', urheber: 'Sub_Clair (Name auf Pixabay)', lizenz: 'Pixabay Content License', lizenzUrl: 'https://pixabay.com/service/terms/', ort: 'Hintergrundmusik im Demo-Video' },
-  { medium: 'Audiodeskription', typ: 'Sprache und Beschreibungstext', quelle: 'Für das Projekt erstellte Beschreibungen, selbst eingesprochen (eigene Aufnahme)', ort: 'Videoversion mit Audiodeskription' },
+  { medium: 'Audiodeskription', typ: 'Sprache und Beschreibungstext', quelle: 'Eigene Sprachaufnahme', urheber: 'Sprecherin: Lea Seifried', ort: 'Videoversion mit Audiodeskription' },
   { medium: 'Schwebende Lebensmittel', typ: 'Animation', quelle: 'CSS und JavaScript des Projekts. Die animierten Grafiken stammen aus Fluent Emoji.', ort: 'Demo-App und Demo-Video' },
   { medium: 'Website-Texte und Rezeptdaten', typ: 'Text', quelle: 'Projektinhalte, teilweise mit KI-Unterstützung erstellt', ort: 'Webshop und Demo-App' },
 ];
@@ -33,7 +32,18 @@ const cols = ['Medium', 'Typ', 'Quelle', 'Urheber:in', 'Lizenz / Recht', 'Verwen
       </tbody>
     </table>
   </div>
-  <div class="mt-8">
-    <LegalPlaceholder what="Urheber, Lizenzen und Begründung der Verwertungsrechte je Medium" />
-  </div>
+  <h2>Demo-Video</h2>
+  <p>
+    Für das Demo-Video habe ich, Lea Seifried, den Ablauf festgelegt, die Szenen ausgewählt und ihre Reihenfolge bestimmt. Weiters habe ich die Hintergrundmusik ausgewählt. Die Bildschirmaufnahme des Webshops wurde mit einem von Claude erstellten Skript automatisiert. Im Video sind die von der Webpage verwendeten Microsoft Fluent Emoji und die Schriftart Outfit zu sehen. Als Hintergrundmusik läuft „Soft Ambient“ von Sub_Clair. Die Quellen und Lizenzen dieser Medien sind auf dieser Seite aufgeführt.
+  </p>
+
+  <h2>Website-Texte</h2>
+  <p>
+    Die Erklärungen und Dokumentationen für die Lehrveranstaltung habe ich selbst verfasst. Die übrigen Website-Texte, etwa die Produktbeschreibungen und die Texte in der Demo-App, wurden mit KI erstellt.
+  </p>
+
+  <h2>Audiodeskription</h2>
+  <p>
+    Die Audiodeskription zum Demo-Video „Lunora Nourished in 40 Sekunden“ habe ich selbst eingesprochen. Sie beschreibt die wichtigsten Handlungen im Bild und ist in der Videoversion mit Audiodeskription zeitlich auf das Geschehen abgestimmt.
+  </p>
 </LegalLayout>

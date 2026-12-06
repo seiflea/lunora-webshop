@@ -23,10 +23,11 @@ import { site } from '../data/site';
   <h2>Erstellung der Erklärung</h2>
   <p>Diese Erklärung wurde am <time datetime="2026-12-06">6. Dezember 2026</time> erstellt.</p>
   <p class="mt-4">Die Erklärung wurde auf Grundlage einer von der {site.brand} GmbH durchgeführten Selbstbewertung erstellt.</p>
+  <p class="mt-4">Für die Selbstbewertung kamen WAVE, axe DevTools und axe-core zum Einsatz. Zusätzlich haben wir die Website mit einem Screenreader getestet.</p>
   <p class="mt-4">Zuletzt überprüft am <time datetime="2026-12-06">6. Dezember 2026</time>.</p>
 
   <h2>Feedback und Kontakt</h2>
-  <p>Wenn Sie auf eine Barriere in unserem Webshop stoßen oder einen Inhalt nicht nutzen können, schreiben Sie uns an <a class="break-words" href="mailto:contact@barrierfiction.example">contact@barrierfiction.example</a>. Bitte geben Sie an, welche Seite oder Funktion betroffen ist und was Ihnen bei der Nutzung Schwierigkeiten bereitet.</p>
+  <p>Wenn Sie auf eine Barriere in unserem Webshop stoßen oder einen Inhalt nicht nutzen können, schreiben Sie uns an <a class="break-words" href={`mailto:${site.email}`}>{site.email}</a>. Bitte geben Sie an, welche Seite oder Funktion betroffen ist und was Ihnen bei der Nutzung Schwierigkeiten bereitet.</p>
 
   <h2>Durchsetzungsverfahren</h2>
   <p>Wenn unsere Antwort auf Ihre Meldung für Sie nicht zufriedenstellend ist, können Sie sich über das <a href="https://sozialministeriumservice.gv.at/Marktueberwachung_digitale_Barrierefreiheit/Informationen_fuer_Verbraucherinnen/Kontakt-fuer-Hinweisgeberinnen-nach-Barrierefreiheitsgesetz/Kontakt-fuer-Hinweisgeber-innen-nach-Barrierefre.de.html">Kontaktformular des Sozialministeriumservice</a> an die Marktüberwachung wenden.</p>

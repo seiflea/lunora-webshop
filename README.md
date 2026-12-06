@@ -87,7 +87,7 @@ Hinweis: Die Website setzt **keine Cookies im technischen Sinn**, sondern nutzt 
 - Lokale Prüfung am 3. Dezember 2026: axe-core meldete auf allen 12 Seiten im getesteten Ausgangszustand 0 Verstöße. Die Tab-Reihenfolge wurde in Chrome bei 1280 und 390 Pixel Breite geprüft. Der Cookie-Bereich wurde in den Seitenfluss verschoben, damit er keine fokussierten Elemente überdeckt.
 - Per Tastatur geprüft: Skip-Link, mobiles Menü, Cookie-Einstellungen, Videowiedergabe und -pause, Kontaktformular, Demo-Anmeldung, Zyklusregler, Rezeptkarussell und simulierte Kasse.
 - WAVE meldete am 3. Dezember 2026 für alle 12 veröffentlichten Seiten je 0 Fehler und 0 Kontrastfehler. Hinweise: Startseite 17, Demo-App 17, Preise 2, übrige Seiten je 1. Diese Ergebnisse beziehen sich auf den Stand auf GitHub Pages vor den lokalen Änderungen.
-- Der Accessibility Tree wurde stichprobenartig geprüft. Eine Prüfung der Sprachausgabe mit einem Screenreader steht aus. Die Ergebnisse belegen keine vollständige WCAG-2.2-AA-Konformität.
+- Der Accessibility Tree wurde stichprobenartig geprüft. Die Website wurde zusätzlich mit einem Screenreader getestet. Die Ergebnisse belegen keine vollständige WCAG-2.2-AA-Konformität.
 - Video: Steuerelemente, kein Autoplay, deutsche Untertitel (`.vtt`), ausklappbare Textbeschreibung und **Audiodeskription** (WCAG 1.2.5): Schalter „Audiodeskription einschalten“ wechselt auf eine Fassung, in der eine Stimme die Handlung beschreibt (Text: `lunora-demo.descriptions.de.vtt`)
 - Für das Demo-Video mit Musikspur fehlt eine synchronisierte Audiodeskription (WCAG 2.2, Erfolgskriterium 1.2.5).
 

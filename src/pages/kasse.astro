@@ -51,17 +51,17 @@ const paid = plans.filter((p) => p.priceCents > 0);
         <div class="space-y-3">
           <label class="flex gap-3">
             <input type="checkbox" name="terms" required aria-describedby="terms-err" class="mt-1 size-5 shrink-0 accent-ink" />
-            <span>[Platzhalter – Zustimmung zu <a class="text-blush-ink underline" href={url('lizenz')}>Lizenzbedingungen</a> selbst formulieren] <span aria-hidden="true">*</span></span>
+            <span>Für diese Testbestellung stimme ich den <a class="text-blush-ink underline" href={url('lizenz')}>Lizenzbedingungen</a> zu. <span aria-hidden="true">*</span></span>
           </label>
           <p id="terms-err" class="text-sm text-blush-ink" hidden>Bitte bestätige die Lizenzbedingungen.</p>
           <label class="flex gap-3">
-            <input type="checkbox" name="withdrawal" required aria-describedby="withdrawal-err" class="mt-1 size-5 shrink-0 accent-ink" />
-            <span>[Platzhalter – Hinweis Rücktrittsrecht bei digitalen Inhalten selbst formulieren] <span aria-hidden="true">*</span></span>
+            <input type="checkbox" name="demo" required aria-describedby="demo-err" class="mt-1 size-5 shrink-0 accent-ink" />
+            <span>Ich habe zur Kenntnis genommen, dass diese Bestellung simuliert ist. Es entsteht kein kostenpflichtiges Abo. <span aria-hidden="true">*</span></span>
           </label>
-          <p id="withdrawal-err" class="text-sm text-blush-ink" hidden>Bitte bestätige den Hinweis zum Rücktrittsrecht.</p>
+          <p id="demo-err" class="text-sm text-blush-ink" hidden>Bitte bestätige den Hinweis zur Testbestellung.</p>
         </div>
 
-        <button type="submit" class="btn-accent w-full sm:w-auto">Zahlungspflichtig bestellen</button>
+        <button type="submit" class="btn-accent w-full sm:w-auto">Testbestellung abschließen</button>
         <p class="text-sm text-ink-soft">* Pflichtfeld</p>
       </form>
 
@@ -94,7 +94,7 @@ const paid = plans.filter((p) => p.priceCents > 0);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     let firstInvalid: HTMLInputElement | null = null;
-    for (const id of ['name', 'email', 'terms', 'withdrawal']) {
+    for (const id of ['name', 'email', 'terms', 'demo']) {
       const el = form.elements.namedItem(id) as HTMLInputElement;
       const ok = el.checkValidity();
       el.setAttribute('aria-invalid', String(!ok));

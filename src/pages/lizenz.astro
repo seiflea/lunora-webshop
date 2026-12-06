@@ -1,7 +1,17 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
-import LegalPlaceholder from '../components/LegalPlaceholder.astro';
+import { site } from '../data/site';
 ---
 <LegalLayout title="Lizenzbedingungen">
-  <LegalPlaceholder what="Lizenzbedingungen" />
+  <h2>Geltungsbereich</h2>
+  <p>Diese Seite beschreibt, welche Nutzungsrechte ein Premium-Abo von {site.brand} im dargestellten Geschäftsmodell umfasst. Der Webshop ist ein Studienprojekt. Über die Demo-Kasse wird kein kostenpflichtiges Abo abgeschlossen.</p>
+
+  <h2>Welche Nutzungsrechte du erhältst</h2>
+  <p>Mit einem Premium-Abo erhältst du für die vereinbarte Laufzeit das Recht, die im gewählten Tarif enthaltenen Funktionen der Web-App für deine persönliche Mahlzeitenplanung zu nutzen. Das Nutzungsrecht ist persönlich, nicht ausschließlich und nicht übertragbar. Wenn dein Tarif einen Export anbietet, kannst du die exportierten Pläne und Einkaufslisten für deinen eigenen Gebrauch speichern und ausdrucken.</p>
+
+  <h2>Welche Rechte beim Unternehmen bleiben</h2>
+  <p>Die Rechte an der Software, dem Design und den unternehmenseigenen Inhalten verbleiben bei {site.brand} beziehungsweise bei den jeweiligen Rechteinhabern. Das Abo berechtigt dich dazu, die App im vereinbarten Umfang zu nutzen. Du darfst den Zugang nicht weitergeben oder die Software und bereitgestellte Inhalte ohne Erlaubnis weiterverkaufen oder öffentlich verbreiten. Gesetzlich erlaubte Nutzungen und die Lizenzen der auf „Quellen &amp; Lizenzen“ genannten Drittinhalte bleiben unberührt.</p>
+
+  <h2>Haftung und gesetzliche Ansprüche</h2>
+  <p>{site.brand} haftet nach den gesetzlichen Vorschriften für Personenschäden sowie für vorsätzlich oder grob fahrlässig verursachte Schäden. Bei leichter Fahrlässigkeit ist die Haftung für sonstige Schäden auf die Verletzung wesentlicher Vertragspflichten beschränkt, soweit das gesetzlich zulässig ist. Gesetzliche Gewährleistungsansprüche und zwingende Verbraucherrechte bleiben unberührt.</p>
 </LegalLayout>

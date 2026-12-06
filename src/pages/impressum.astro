@@ -3,18 +3,33 @@ import LegalLayout from '../layouts/LegalLayout.astro';
 import { site } from '../data/site';
 ---
 <LegalLayout title="Impressum">
-  <h2>Medieninhaberin und Diensteanbieterin</h2>
+  <h2>Medienangaben zum Studienprojekt</h2>
+  <p class="mb-4">Für dieses Studienprojekt sind die Medienangaben am <a href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10000719&amp;Paragraf=24">§ 24 Mediengesetz</a> orientiert.</p>
+  <p class="font-semibold">Medieninhaberin, Herausgeberin, Herstellerin und Diensteanbieterin im Modell</p>
   <address class="break-words not-italic">
     <strong>{site.company}</strong><br />
     {site.address}<br />
     Sitz: {site.city}, Österreich<br />
     E-Mail: {site.email}
   </address>
+  <p class="mt-4"><strong>Verlagsort und Herstellungsort:</strong> {site.city}, Österreich.</p>
 
   <p class="mt-4"><strong>Unternehmensgegenstand:</strong> Entwicklung und Vertrieb einer browserbasierten Software zur zyklusbezogenen Planung der Ernährung und zur Erstellung von Einkaufslisten.</p>
 
-  <p class="mt-4"><strong>Zweck der Website:</strong> Entwicklung einer Web-App im Rahmen eines Studienprojekts zur korrekten Umsetzung der Themengebiete Barrierefreiheit, Urheberrecht, Marke, Lizenz, Datenschutz und Gewerbe. Über den Webshop werden keine kostenpflichtigen Verträge abgeschlossen.</p>
+  <h2>Offenlegung und Blattlinie nach § 25 Mediengesetz</h2>
+  <p>Die Website stellt Lunora Nourished und die Web-App im Rahmen eines Studienprojekts zu Barrierefreiheit, Urheberrecht, Marke, Lizenz, Datenschutz und Gewerbe vor. Über den Webshop werden keine kostenpflichtigen Verträge abgeschlossen.</p>
 
-  <h2>Angaben zum fiktiven Unternehmen</h2>
-  <p>Die Lunora Nourished GmbH ist ein fiktives Unternehmen. Es bestehen keine tatsächliche Firmenbucheintragung, keine Umsatzsteuer-Identifikationsnummer und keine Gewerbeberechtigung für dieses Modellunternehmen.</p>
+  <h2>Unternehmensangaben für das Studienmodell</h2>
+  <p>Die folgenden Unternehmensangaben ergänzen die Medienangaben um die Angaben nach § 5 ECG und § 14 UGB. Sie sind Musterangaben für das fiktive Unternehmen.</p>
+  <dl class="mt-4 grid gap-2">
+    <div><dt class="inline font-semibold">Rechtsform:</dt> <dd class="inline">Gesellschaft mit beschränkter Haftung (GmbH)</dd></div>
+    <div><dt class="inline font-semibold">Geschäftsführung und Beteiligung im Modell:</dt> <dd class="inline">Lea Seifried, Geschäftsführerin und Alleingesellschafterin</dd></div>
+    <div><dt class="inline font-semibold">Firmenbuchnummer:</dt> <dd class="inline">FN [Musterangabe ohne Eintragung]</dd></div>
+    <div><dt class="inline font-semibold">Firmenbuchgericht im Modell:</dt> <dd class="inline">Handelsgericht Wien</dd></div>
+    <div><dt class="inline font-semibold">UID:</dt> <dd class="inline">ATU [Musterangabe ohne zugeteilte Nummer]</dd></div>
+    <div><dt class="inline font-semibold">Gewerbebehörde im Modell:</dt> <dd class="inline">Magistratisches Bezirksamt für den 1. und 8. Bezirk, Wien</dd></div>
+    <div><dt class="inline font-semibold">Kammerzugehörigkeit im Modell:</dt> <dd class="inline">Wirtschaftskammer Wien, Fachgruppe Unternehmensberatung, Buchhaltung und Informationstechnologie</dd></div>
+    <div><dt class="inline font-semibold">Gewerbe im Modell:</dt> <dd class="inline">Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik, Österreich</dd></div>
+    <div><dt class="inline font-semibold">Gewerberecht:</dt> <dd class="inline"><a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10007517">Gewerbeordnung im RIS</a></dd></div>
+  </dl>
 </LegalLayout>

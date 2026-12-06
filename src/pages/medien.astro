@@ -5,17 +5,18 @@ import { url } from '../data/site';
 const media = [
   { medium: 'Schriftart „Outfit“', typ: 'Schriftart', quelle: 'Outfit Fonts, eingebunden über Fontsource', quelleUrl: 'https://github.com/Outfitio/Outfit-Fonts', urheber: 'Copyright 2021 The Outfit Project Authors', lizenz: 'SIL Open Font License 1.1', lizenzUrl: url('media/fonts/OFL-outfit.txt'), ort: 'gesamte Website' },
   { medium: 'Fluent Emoji 3D', typ: 'Grafik (PNG)', quelle: 'Microsoft Fluent Emoji', quelleUrl: 'https://github.com/microsoft/fluentui-emoji', urheber: 'Copyright (c) Microsoft Corporation.', lizenz: 'MIT-Lizenz', lizenzUrl: url('media/emoji/LICENSE-fluentui-emoji.txt'), ort: 'Webshop, Demo-App und Demo-Video' },
-  { medium: 'Logo und Favicon', typ: 'Grafik (SVG)', quelle: 'Projektgrafik nach Gestaltungsvorgaben der Betreiberin, mit KI-Unterstützung umgesetzt', ort: 'Header, Favicon' },
-  { medium: 'Demo-Video und Vorschaubild', typ: 'Video, Bild und Untertitel', quelle: 'Automatisierte Bildschirmaufnahme mit Playwright. Im Bild erscheinen unter anderem Fluent Emoji und Outfit.', urheber: 'Konzept und Szenenauswahl: Lea Seifried', ort: 'Startseite' },
+  { medium: 'Logo und Favicon', typ: 'Grafik (SVG)', quelle: 'Projektgrafik nach Gestaltungsvorgaben der Betreiberin, mit KI-Unterstützung umgesetzt', urheber: 'Gestaltungsvorgaben: Lea Seifried', lizenz: 'Projektgrafik, keine freie Lizenz angegeben', ort: 'Header, Favicon' },
+  { medium: 'Demo-Video und Vorschaubild', typ: 'Video, Bild und Untertitel', quelle: 'Automatisierte Bildschirmaufnahme mit Playwright. Im Bild erscheinen unter anderem Fluent Emoji und Outfit.', urheber: 'Konzept und Szenenauswahl: Lea Seifried', lizenz: 'Projektaufnahme, enthaltene Fremdmedien nach ihrer jeweiligen Lizenz', ort: 'Startseite' },
   { medium: '„Soft Ambient“', typ: 'Musik', quelle: 'Pixabay, Track 634887', quelleUrl: 'https://pixabay.com/music/ambient-soft-ambient-634887/', urheber: 'Sub_Clair (Name auf Pixabay)', lizenz: 'Pixabay Content License', lizenzUrl: 'https://pixabay.com/service/terms/', ort: 'Hintergrundmusik im Demo-Video' },
-  { medium: 'Audiodeskription', typ: 'Sprache und Beschreibungstext', quelle: 'Eigene Sprachaufnahme', urheber: 'Sprecherin: Lea Seifried', ort: 'Videoversion mit Audiodeskription' },
-  { medium: 'Schwebende Lebensmittel', typ: 'Animation', quelle: 'CSS und JavaScript des Projekts. Die animierten Grafiken stammen aus Fluent Emoji.', ort: 'Demo-App und Demo-Video' },
+  { medium: 'Audiodeskription', typ: 'Sprache und Beschreibungstext', quelle: 'Eigene Sprachaufnahme', urheber: 'Sprecherin: Lea Seifried', lizenz: 'Projektaufnahme, keine freie Lizenz angegeben', ort: 'Videoversion mit Audiodeskription' },
+  { medium: 'Schwebende Lebensmittel', typ: 'Animation', quelle: 'CSS und JavaScript des Projekts. Die animierten Grafiken stammen aus Fluent Emoji.', urheber: 'Projektanimation mit KI-Unterstützung, Grafiken: Microsoft Corporation', lizenz: 'MIT-Lizenz für die verwendeten Fluent Emoji', lizenzUrl: url('media/emoji/LICENSE-fluentui-emoji.txt'), ort: 'Demo-App und Demo-Video' },
   { medium: 'Aufblühende Blume', typ: 'Animation', quelle: 'Mit ChatGPT aus dem Lunora-Nourished-Logo erstellt', urheber: 'Gestaltungsvorgaben und Prompt: Lea Seifried', lizenz: 'OpenAI-Nutzungsbedingungen für Europa', lizenzUrl: 'https://openai.com/de-DE/policies/eu-terms-of-use/', ort: 'Über uns, Entwurf der Bewegungsmarke' },
-  { medium: 'Website-Texte und Rezeptdaten', typ: 'Text', quelle: 'Projektinhalte, teilweise mit KI-Unterstützung erstellt', ort: 'Webshop und Demo-App' },
+  { medium: 'Website-Texte und Rezeptdaten', typ: 'Text', quelle: 'Projektinhalte, teilweise mit KI-Unterstützung erstellt', urheber: 'Eigene Textbeiträge: Lea Seifried', lizenz: 'Keine freie Lizenz angegeben', ort: 'Webshop und Demo-App' },
 ];
 const cols = ['Medium', 'Typ', 'Quelle', 'Urheber:in', 'Lizenz / Recht', 'Verwendet in'];
 ---
 <LegalLayout wide title="Quellen & Lizenzen" lead="Übersicht aller verwendeten Medien und ihrer Nutzungsrechte.">
+  <p class="mb-4">Soweit an eigenständig erstellten Projektinhalten Rechte bestehen, verbleiben diese bei den jeweiligen Rechteinhabern. Für Fremdmedien gelten die angegebenen Lizenzen. Die Pixabay-Musik ist in das Video eingebunden und wird nicht als separate Audiodatei angeboten.</p>
   <div class="overflow-x-auto rounded-2xl ring-1 ring-ink/10" tabindex="0" role="region" aria-label="Medientabelle">
     <table class="w-full min-w-[40rem] text-left text-sm">
       <thead class="bg-rose-soft"><tr>{cols.map((c) => <th scope="col" class="px-4 py-3 font-semibold">{c}</th>)}</tr></thead>
@@ -26,7 +27,7 @@ const cols = ['Medium', 'Typ', 'Quelle', 'Urheber:in', 'Lizenz / Recht', 'Verwen
             <td class="px-4 py-3">{m.typ}</td>
             <td class="px-4 py-3">{m.quelleUrl ? <a href={m.quelleUrl}>{m.quelle}</a> : m.quelle}</td>
             <td class="px-4 py-3">{m.urheber || '–'}</td>
-            <td class="px-4 py-3">{m.lizenzUrl ? <a href={m.lizenzUrl}>{m.lizenz}</a> : '–'}</td>
+            <td class="px-4 py-3">{m.lizenzUrl ? <a href={m.lizenzUrl}>{m.lizenz}</a> : m.lizenz}</td>
             <td class="px-4 py-3">{m.ort}</td>
           </tr>
         ))}
@@ -40,7 +41,7 @@ const cols = ['Medium', 'Typ', 'Quelle', 'Urheber:in', 'Lizenz / Recht', 'Verwen
 
   <h2>Website-Texte</h2>
   <p>
-    Die Erklärungen und Dokumentationen für die Lehrveranstaltung habe ich selbst verfasst. Die übrigen Website-Texte, etwa die Produktbeschreibungen und die Texte in der Demo-App, wurden mit KI erstellt.
+    Die Rechtstexte für die Lehrveranstaltung habe ich selbst verfasst. Die übrigen Website-Texte, etwa die Produktbeschreibungen und die Texte in der Demo-App, wurden mit KI erstellt.
   </p>
 
   <h2>Audiodeskription</h2>

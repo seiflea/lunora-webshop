@@ -16,7 +16,7 @@ const paid = plans.filter((p) => p.priceCents > 0);
           <div class="mt-3 grid gap-3 sm:grid-cols-2">
             {paid.map((p, i) => (
               <label class="flex cursor-pointer items-center gap-3 rounded-2xl p-4 ring-1 ring-ink-soft has-checked:bg-rose-soft has-checked:ring-2 has-checked:ring-ink">
-                <input type="radio" name="plan" value={p.id} checked={i === 1} data-price={p.price} data-name={p.name} class="size-5 accent-ink" />
+                <input type="radio" name="plan" value={p.id} checked={i === 1} data-price={p.price} data-name={p.name} data-renewal={p.renewalNote} class="size-5 accent-ink" />
                 <span><span class="block font-medium">{p.name}</span><span class="text-ink-soft">{p.price} {p.period}</span></span>
               </label>
             ))}
@@ -59,9 +59,16 @@ const paid = plans.filter((p) => p.priceCents > 0);
             <span>Ich habe zur Kenntnis genommen, dass diese Bestellung simuliert ist. Es entsteht kein kostenpflichtiges Abo. <span aria-hidden="true">*</span></span>
           </label>
           <p id="demo-err" class="text-sm text-blush-ink" hidden>Bitte bestätige den Hinweis zur Testbestellung.</p>
+          <label class="flex gap-3">
+            <input type="checkbox" name="privacy" required aria-describedby="privacy-err" class="mt-1 size-5 shrink-0 accent-ink" />
+            <span>Ich habe die <a class="text-blush-ink underline" href={url('datenschutz')}>Datenschutzhinweise zur Testbestellung</a> zur Kenntnis genommen. <span aria-hidden="true">*</span></span>
+          </label>
+          <p id="privacy-err" class="text-sm text-blush-ink" hidden>Bitte bestätigen Sie, dass Sie die Datenschutzhinweise zur Kenntnis genommen haben.</p>
+          <p class="text-sm text-ink-soft">Bei einem echten Abo besteht für Verbraucherinnen und Verbraucher grundsätzlich ein 14-tägiges <a class="text-blush-ink underline" href={url('lizenz')}>Rücktrittsrecht</a>.</p>
         </div>
 
-        <button type="submit" class="btn-accent w-full sm:w-auto">Testbestellung abschließen</button>
+        <button type="submit" disabled class="btn-accent w-full sm:w-auto">Testbestellung abschließen</button>
+        <noscript><p class="text-sm text-ink-soft">Die Testbestellung benötigt JavaScript.</p></noscript>
         <p class="text-sm text-ink-soft">* Pflichtfeld</p>
       </form>
 
@@ -69,6 +76,7 @@ const paid = plans.filter((p) => p.priceCents > 0);
         <h2 id="sum-h" class="text-lg font-semibold">Zusammenfassung</h2>
         <p class="mt-4 flex justify-between"><span data-sum-name>Premium Jahr</span><span data-sum-price class="font-semibold">39,99 €</span></p>
         <p class="mt-2 text-sm text-ink-soft">inkl. 20 % USt. · digitale Lieferung</p>
+        <p data-sum-renewal class="mt-2 text-sm text-ink-soft" aria-live="polite">{paid[1].renewalNote}</p>
       </aside>
     </div>
 
@@ -81,12 +89,14 @@ const paid = plans.filter((p) => p.priceCents > 0);
 
 <script>
   const form = document.getElementById('checkout') as HTMLFormElement;
+  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const preset = new URLSearchParams(location.search).get('plan');
   const radios = form.querySelectorAll<HTMLInputElement>('input[name=plan]');
   const sync = () => {
     const r = [...radios].find((x) => x.checked)!;
     document.querySelector('[data-sum-name]')!.textContent = r.dataset.name!;
     document.querySelector('[data-sum-price]')!.textContent = r.dataset.price!;
+    document.querySelector('[data-sum-renewal]')!.textContent = r.dataset.renewal ?? '';
   };
   radios.forEach((r) => { if (r.value === preset) r.checked = true; r.addEventListener('change', sync); });
   sync();
@@ -94,7 +104,7 @@ const paid = plans.filter((p) => p.priceCents > 0);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     let firstInvalid: HTMLInputElement | null = null;
-    for (const id of ['name', 'email', 'terms', 'demo']) {
+    for (const id of ['name', 'email', 'terms', 'demo', 'privacy']) {
       const el = form.elements.namedItem(id) as HTMLInputElement;
       const ok = el.checkValidity();
       el.setAttribute('aria-invalid', String(!ok));
@@ -107,4 +117,5 @@ const paid = plans.filter((p) => p.priceCents > 0);
     s.hidden = false;
     s.focus();
   });
+  submit.disabled = false;
 </script>

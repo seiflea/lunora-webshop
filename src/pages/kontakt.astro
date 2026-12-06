@@ -37,7 +37,8 @@ import { site, url } from '../data/site';
           <span>Ich habe den Hinweis zum Demo-Kontaktformular in der <a class="text-blush-ink underline" href={url('datenschutz')}>Datenschutzerklärung</a> zur Kenntnis genommen. <span aria-hidden="true">*</span></span>
         </label>
         <p id="c-privacy-err" class="text-sm text-blush-ink" hidden>Bitte bestätige den Datenschutzhinweis.</p>
-        <button type="submit" class="btn-primary">Nachricht senden</button>
+        <button type="submit" disabled class="btn-primary">Nachricht senden</button>
+        <noscript><p class="text-sm text-ink-soft">Das Demo-Formular benötigt JavaScript.</p></noscript>
         <p class="text-sm text-ink-soft">* Pflichtfeld · Simuliert: Es wird nichts versendet.</p>
       </form>
 
@@ -60,6 +61,7 @@ import { site, url } from '../data/site';
 </Layout>
 <script>
   const form = document.getElementById('contact') as HTMLFormElement;
+  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     let first: HTMLElement | null = null;
@@ -75,4 +77,5 @@ import { site, url } from '../data/site';
     const s = document.getElementById('c-success')!;
     s.hidden = false; s.focus();
   });
+  submit.disabled = false;
 </script>

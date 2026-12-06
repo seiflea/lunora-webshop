@@ -3,7 +3,7 @@ import LegalLayout from '../layouts/LegalLayout.astro';
 import { site } from '../data/site';
 ---
 <LegalLayout title="Datenschutzerklärung">
-  <p>Diese Erklärung beschreibt den Betrieb des Webshops und das vorgesehene Geschäftsmodell von {site.brand}. Bestellungen, Zahlungen und Kontaktanfragen werden auf der veröffentlichten Studienwebsite simuliert.</p>
+  <p>Diese Datenschutzerklärung informiert Sie darüber, welche personenbezogenen Daten beim Besuch und bei der Nutzung unseres Webshops verarbeitet werden, zu welchen Zwecken das geschieht, auf welcher Rechtsgrundlage und wie lange die Daten gespeichert werden. Maßgeblich sind die Datenschutz-Grundverordnung (DSGVO) und für die Speicherung von Informationen auf Ihrem Endgerät das Telekommunikationsgesetz 2021 (TKG 2021). Bestellungen, Zahlungen und Kontaktanfragen sind auf dieser Studienwebsite simuliert.</p>
 
   <h2>Verantwortliche und Kontakt</h2>
   <address class="break-words not-italic">
@@ -13,24 +13,83 @@ import { site } from '../data/site';
   </address>
   <p class="mt-4">Die Angaben bezeichnen das fiktive Unternehmen im Studienprojekt. Die Musteradresse empfängt keine Nachrichten.</p>
 
-  <h2>Besuch der Website und Hosting</h2>
-  <p>Die Website wird über GitHub Pages bereitgestellt. Beim Aufruf erhält GitHub Verbindungsdaten. GitHub gibt an, die IP-Adresse der Besuchenden zu Sicherheitszwecken zu protokollieren und zu speichern. Die Bereitstellung und Absicherung der Website dienen dem berechtigten Interesse an einem sicheren Betrieb gemäß Art. 6 Abs. 1 lit. f DSGVO. Informationen zur Verarbeitung durch GitHub und zu internationalen Übermittlungen findest du in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>. Die <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">Dokumentation zu GitHub Pages</a> nennt keine konkrete Aufbewahrungsfrist für diese IP-Protokolle.</p>
+  <h2>Server-Protokolle und Hosting</h2>
+  <ul>
+    <li><strong>Hosting und Verbindungsdaten.</strong> Beim Aufruf der Website erhält der Hosting-Anbieter GitHub Pages Verbindungsdaten. GitHub protokolliert und speichert die IP-Adresse der Besuchenden zu Sicherheitszwecken.</li>
+    <li><strong>Zweck und Rechtsgrundlage.</strong> Die Bereitstellung und Absicherung der Website dienen dem berechtigten Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).</li>
+    <li><strong>Speicherdauer.</strong> Die <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">Dokumentation zu GitHub Pages</a> nennt keine konkrete Aufbewahrungsfrist für die IP-Protokolle.</li>
+    <li>Informationen zur Verarbeitung durch GitHub und zu internationalen Übermittlungen finden Sie in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</li>
+  </ul>
+  <p>Schriftart, Bilder und Videos werden ebenfalls über GitHub Pages ausgeliefert. Dafür sind keine externen Schrift- oder Videodienste eingebunden.</p>
 
-  <h2>Kontakt und Demo-Anmeldung</h2>
-  <p>Bei aktiviertem JavaScript verarbeitet die Demo das Kontaktformular im Browser und zeigt eine Bestätigung an. Es wird keine Nachricht versendet. Für das Formular sind Name, E-Mail-Adresse, Thema und Nachricht vorgesehen. Verwende bitte nur Beispieldaten. Die Demo-Anmeldung speichert den eingegebenen Vornamen für die Begrüßung lokal im Browser. Sie benötigt kein Passwort.</p>
-  <p class="mt-4">Im vorgesehenen Geschäftsbetrieb werden Kontaktdaten und der Inhalt einer Anfrage zur Bearbeitung verwendet und danach gelöscht, sobald sie für Rückfragen nicht mehr benötigt werden. Bei vorvertraglichen oder vertraglichen Anfragen ist Art. 6 Abs. 1 lit. b DSGVO die Rechtsgrundlage. Andere Anfragen werden auf Grundlage des berechtigten Interesses an ihrer Bearbeitung beantwortet (Art. 6 Abs. 1 lit. f DSGVO).</p>
+  <h2>Kontakt mit uns und Demo-Anmeldung</h2>
+  <ul>
+    <li><strong>Kontaktformular in der Demo.</strong> Name, E-Mail-Adresse, Thema und Nachricht werden bei aktiviertem JavaScript im Browser verarbeitet. Sie sehen eine Bestätigung, aber es wird keine Nachricht versendet.</li>
+    <li><strong>Demo-Anmeldung.</strong> Der Vorname wird für die Begrüßung lokal im Browser gespeichert. Ein Passwort ist nicht erforderlich.</li>
+    <li><strong>Kontakt im vorgesehenen Geschäftsbetrieb.</strong> Kontaktdaten und Nachrichteninhalte würden zur Bearbeitung Ihrer Anfrage verwendet und gelöscht, sobald sie für Rückfragen nicht mehr benötigt werden.</li>
+    <li><strong>Rechtsgrundlage.</strong> Für vorvertragliche oder vertragliche Anfragen gilt Art. 6 Abs. 1 lit. b DSGVO. Für andere Anfragen besteht ein berechtigtes Interesse an der Bearbeitung (Art. 6 Abs. 1 lit. f DSGVO).</li>
+  </ul>
+  <p>Bitte verwenden Sie in der Demo nur Beispieldaten.</p>
 
-  <h2>Bestellung und Zahlung</h2>
-  <p>In der Testkasse werden Name, E-Mail-Adresse, Tarif und Zahlungsart abgefragt. Bei aktiviertem JavaScript werden die Eingaben im Browser verarbeitet. Die Demo zeigt eine Bestätigung an, löst keine Zahlung aus und fragt keine vollständigen Zahlungsdaten ab. Verwende bitte nur Beispieldaten.</p>
-  <p class="mt-4">Im vorgesehenen Abo-Modell werden für die Bereitstellung des Tarifs und für die Abrechnung Name, E-Mail-Adresse, Tarif, Laufzeit, Bestellnummer, Zahlungsstatus und die erforderlichen Rechnungsdaten verarbeitet (Art. 6 Abs. 1 lit. b DSGVO). Die Zahlungsdaten würden direkt beim externen Zahlungsdienst eingegeben. Der Shop würde nur die zur Zuordnung der Zahlung und zur Freischaltung des Abos erforderlichen Angaben erhalten. Für die Demo ist kein Zahlungsdienst angebunden.</p>
-  <p class="mt-4">Vertragsdaten würden so lange gespeichert, wie sie zur Abwicklung erforderlich sind. Steuerlich relevante Unterlagen wie Rechnungen wären gemäß <a href="https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR12057374/NOR12057374.pdf">§ 132 BAO</a> grundsätzlich sieben Jahre aufzubewahren (Art. 6 Abs. 1 lit. c DSGVO).</p>
+  <h2>Datenspeicherung bei Bestellung und Zahlung</h2>
+  <h3>Testkasse</h3>
+  <ul>
+    <li>Name, E-Mail-Adresse, Tarif und Zahlungsart werden bei aktiviertem JavaScript im Browser verarbeitet. Bitte verwenden Sie nur Beispieldaten.</li>
+    <li>Die Demo zeigt eine Bestätigung an. Sie fragt keine vollständigen Zahlungsdaten ab, hat keinen Zahlungsdienst angebunden und löst keine Zahlung aus.</li>
+    <li>Bei einem Abbruch des simulierten Bestellvorgangs wird kein Bestelldatensatz angelegt.</li>
+  </ul>
+  <h3>Vorgesehener Abo-Betrieb</h3>
+  <p>Für den Abo-Abschluss, die Freischaltung und die Abrechnung wären folgende Angaben erforderlich (Art. 6 Abs. 1 lit. b DSGVO).</p>
+  <ul>
+    <li>Name und E-Mail-Adresse</li>
+    <li>Gebuchter Tarif, Beginn und Laufzeit des Abos</li>
+    <li>Bestellnummer, Zahlungsstatus und erforderliche Rechnungsdaten</li>
+  </ul>
+  <ul>
+    <li><strong>Zahlung.</strong> Zahlungsdaten würden direkt beim externen Zahlungsdienst eingegeben. Der Shop würde nur die Angaben erhalten, die zur Zuordnung der Zahlung und zur Freischaltung des Abos nötig sind.</li>
+    <li><strong>Empfänger.</strong> Für den technischen Betrieb und die Kommunikation kommen Hosting- und E-Mail-Dienstleister in Betracht. Der Zahlungsdienst würde die Zahlung abwickeln.</li>
+    <li><strong>Speicherdauer.</strong> Vertragsdaten würden so lange gespeichert, wie sie zur Abwicklung erforderlich sind. Steuerlich relevante Unterlagen wie Rechnungen wären gemäß <a href="https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR12057374/NOR12057374.pdf">§ 132 BAO</a> grundsätzlich sieben Jahre aufzubewahren (Art. 6 Abs. 1 lit. c DSGVO).</li>
+  </ul>
+  <p>Es gibt keine automatisierten Entscheidungen mit rechtlicher oder vergleichbar erheblicher Wirkung.</p>
 
-  <h2>Lokaler Browserspeicher und simulierte Statistik</h2>
-  <p>Die Website speichert im lokalen Browserspeicher den Vornamen aus der Demo-Anmeldung, den Zyklustag, die Einstellungen zur Animation und Audiodeskription sowie die Auswahl im Cookie-Dialog. Der Zyklustag dient dazu, die passende Phase anzuzeigen. Die für diese Funktionen gespeicherten Angaben bleiben im Browser, bis die Website-Daten gelöscht werden. Bitte verwende für den Zyklustag Beispieldaten.</p>
-  <p class="mt-4">Wenn du „Statistik“ auswählst, protokolliert die Demo den Seitenaufruf in der Browserkonsole. Dabei wird kein externer Analysedienst eingebunden. Du kannst die Auswahl jederzeit über „Cookie-Einstellungen“ im Footer ändern. Für das Speichern von Informationen auf dem Endgerät und den Zugriff darauf gilt <a href="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40238623/NOR40238623.pdf">§ 165 Abs. 3 TKG 2021</a>.</p>
+  <h2>Zyklusangaben und Gesundheitsdaten</h2>
+  <p>Ein persönlicher Zyklustag und die daraus abgeleitete Zyklusphase können Gesundheitsdaten nach Art. 9 DSGVO sein.</p>
+  <ul>
+    <li><strong>In der Demo</strong> wird der Zyklustag lokal verarbeitet, um die Phase anzuzeigen. Bitte verwenden Sie Beispieldaten.</li>
+    <li><strong>Im vorgesehenen Betrieb</strong> sollen persönliche Zyklusangaben nur nach gesonderter ausdrücklicher Einwilligung verarbeitet oder mit einem Konto synchronisiert werden (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO). Diese Einwilligung wäre jederzeit mit Wirkung für die Zukunft widerrufbar.</li>
+  </ul>
 
-  <h2>Deine Datenschutzrechte</h2>
-  <p>Unter den gesetzlichen Voraussetzungen hast du Anspruch auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Einer Verarbeitung auf Grundlage berechtigter Interessen kannst du unter den Voraussetzungen des Art. 21 DSGVO widersprechen. Eine Einwilligung kannst du mit Wirkung für die Zukunft widerrufen. Du kannst dich außerdem bei der <a href="https://dsb.gv.at/eingabe-an-die-dsb/beschwerde">Österreichischen Datenschutzbehörde</a> beschweren.</p>
+  <h2>Cookies, Browserspeicher und Statistik</h2>
+  <h3>Lokaler Browserspeicher</h3>
+  <p>Die Website speichert folgende Angaben im lokalen Browserspeicher (Local Storage).</p>
+  <ul>
+    <li>Vorname aus der Demo-Anmeldung für die Begrüßung</li>
+    <li>Zyklustag für die Anzeige der passenden Phase</li>
+    <li>Einstellungen zur Animation und Audiodeskription</li>
+    <li>Auswahl im Cookie-Dialog</li>
+  </ul>
+  <p>Die Angaben bleiben im Browser, bis die Website-Daten gelöscht werden. Nach <a href="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40238623/NOR40238623.pdf">§ 165 Abs. 3 TKG 2021</a> ist keine zusätzliche Einwilligung erforderlich, soweit das Speichern oder Auslesen für eine ausdrücklich gewünschte Funktion unbedingt erforderlich ist.</p>
+  <p class="mt-4">Im vorgesehenen Abo-Betrieb wäre Art. 6 Abs. 1 lit. b DSGVO die Rechtsgrundlage, soweit personenbezogene Daten für eine vertraglich vereinbarte Funktion erforderlich sind. Für persönliche Gesundheitsdaten gelten zusätzlich die oben genannten Voraussetzungen.</p>
+
+  <h3>Statistik</h3>
+  <ul>
+    <li><strong>Demo.</strong> Wenn Sie „Statistik“ auswählen, protokolliert die Demo den Seitenaufruf in der Browserkonsole. Es ist kein externer Analysedienst eingebunden. Sie können Ihre Auswahl jederzeit über „Cookie-Einstellungen“ in der Fußzeile ändern.</li>
+    <li><strong>Vorgesehene Reichweitenmessung.</strong> Dafür wäre selbst gehostetes Matomo vorgesehen. Erfasst würden aufgerufene Shopseiten, Zeitpunkte und eine gekürzte IP-Adresse. Formulareingaben und Zyklusdaten wären davon ausgenommen.</li>
+    <li><strong>Einwilligung und Speicherdauer.</strong> Die Reichweitenmessung wäre freiwillig und würde erst nach Einwilligung beginnen (Art. 6 Abs. 1 lit. a DSGVO und § 165 Abs. 3 TKG 2021). Die Rohdaten würden nach 90 Tagen gelöscht.</li>
+  </ul>
+
+  <h2>Ihre Rechte als betroffene Person</h2>
+  <p>Unter den gesetzlichen Voraussetzungen stehen Ihnen folgende Rechte zu.</p>
+  <ul>
+    <li>Auskunft über Ihre personenbezogenen Daten (Art. 15 DSGVO)</li>
+    <li>Berichtigung Ihrer Daten (Art. 16 DSGVO)</li>
+    <li>Löschung Ihrer Daten (Art. 17 DSGVO)</li>
+    <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+    <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
+    <li>Widerspruch gegen eine Verarbeitung auf Grundlage berechtigter Interessen (Art. 21 DSGVO)</li>
+    <li>Widerruf Ihrer Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)</li>
+  </ul>
+  <p>Sie können sich außerdem bei der <a href="https://dsb.gv.at/eingabe-an-die-dsb/beschwerde">Österreichischen Datenschutzbehörde</a>, Barichgasse 40–42, 1030 Wien, beschweren.</p>
 
   <h2>Stand der Erklärung</h2>
   <p><time datetime="2026-12-06">6. Dezember 2026</time></p>

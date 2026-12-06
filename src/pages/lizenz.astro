@@ -1,29 +1,58 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
+import { plans } from '../data/plans';
 import { site, url } from '../data/site';
+const [basic, monthly, yearly] = plans;
 ---
 <LegalLayout title="Lizenzbedingungen">
-  <p>Anbieterin: {site.company}, {site.city}, Österreich. Kontaktangaben findest du im <a href={url('impressum')}>Impressum</a>. Stand: <time datetime="2026-12-06">6. Dezember 2026</time>.</p>
-  <h2>Geltungsbereich</h2>
-  <p>Diese Seite beschreibt, welche Nutzungsrechte ein Premium-Abo von {site.brand} im dargestellten Geschäftsmodell umfasst. Der Webshop ist ein Studienprojekt. Über die Demo-Kasse wird kein kostenpflichtiges Abo abgeschlossen.</p>
+  <p>Anbieterin: {site.company}, {site.city}, Österreich. Kontaktangaben finden Sie im <a href={url('impressum')}>Impressum</a>. Stand: <time datetime="2026-12-06">6. Dezember 2026</time>.</p>
+  <h2>1. Geltungsbereich</h2>
+  <p>Diese Lizenzbedingungen gelten für die Nutzung der Software {site.brand} und ihrer zugehörigen Funktionen sowie für die über den Webshop angebotenen Abonnements. Sie umfassen sowohl die kostenlose Basic-Version als auch die kostenpflichtigen Premium-Abos. Der Webshop ist ein Studienprojekt. Über die Demo-Kasse wird kein kostenpflichtiges Abo abgeschlossen.</p>
 
-  <h2>Tarife und Leistungsumfang</h2>
-  <p>Mit Basic kannst du die Grundfunktionen kostenlos nutzen. Premium bietet zusätzliche Funktionen für die Rezeptauswahl und Wochenplanung. Die Preise und die im jeweiligen Tarif enthaltenen Funktionen findest du auf der <a href={url('preise')}>Preisseite</a>.</p>
+  <h2>2. Lizenzmodelle</h2>
+  <h3>{basic.name} – kostenlose Version</h3>
+  <p>Basic ist für den Einstieg gedacht und kostet {basic.price}. Sie können sich die Zyklusphasen anzeigen lassen, aus 20 Basis-Rezepten wählen und die Nährstoff-Übersicht nutzen.</p>
 
-  <h2>Welche Nutzungsrechte du erhältst</h2>
-  <p>Mit einem Premium-Abo erhältst du für die vereinbarte Laufzeit das Recht, die im gewählten Tarif enthaltenen Funktionen der Web-App für deine persönliche Mahlzeitenplanung zu nutzen. Das Nutzungsrecht ist persönlich, nicht ausschließlich und nicht übertragbar. Wenn dein Tarif einen Export anbietet, kannst du die exportierten Pläne und Einkaufslisten für deinen eigenen Gebrauch speichern und ausdrucken.</p>
+  <h3>{monthly.name} – {monthly.price} {monthly.period}</h3>
+  <p>Im Monatstarif haben Sie Zugriff auf mehr als 300 Rezepte. Im Wochenplaner können Sie Mahlzeiten zusammenstellen und daraus eine Einkaufsliste erstellen. Das Mikronährstoff-Tracking hilft Ihnen, den Überblick über ausgewählte Nährstoffe zu behalten. Die Abrechnung erfolgt monatlich.</p>
 
-  <h2>Welche Rechte beim Unternehmen bleiben</h2>
-  <p>Die Rechte an der Software, dem Design und den unternehmenseigenen Inhalten verbleiben bei {site.brand} beziehungsweise bei den jeweiligen Rechteinhabern. Das Abo berechtigt dich dazu, die App im vereinbarten Umfang zu nutzen. Du darfst den Zugang nicht weitergeben oder die Software und bereitgestellte Inhalte ohne Erlaubnis weiterverkaufen oder öffentlich verbreiten. Gesetzlich erlaubte Nutzungen und die Lizenzen der auf „Quellen &amp; Lizenzen“ genannten Drittinhalte bleiben unberührt.</p>
+  <h3>{yearly.name} – {yearly.price} {yearly.period}</h3>
+  <p>Der Jahrestarif umfasst die Funktionen des Monatstarifs und zusätzlich den PDF-Export. Sie erhalten Zugang für zwölf Monate und zahlen einmal für den gesamten Zeitraum.</p>
 
-  <h2>Eigene Eingaben und Nutzungsgrenzen</h2>
-  <p>Du behältst die Rechte, die dir an deinen eigenen Eingaben zustehen. Die App darf nicht dazu verwendet werden, ihren Betrieb zu stören, fremde Zugänge zu nutzen oder technische Schutzmaßnahmen zu umgehen. Gesetzlich erlaubte Handlungen bleiben zulässig.</p>
+  <p class="mt-4">Alle Preise verstehen sich inklusive Umsatzsteuer. Für den Leistungsumfang ist die Tarifbeschreibung maßgeblich, die Ihnen bei der Buchung angezeigt wird. Eine Übersicht finden Sie auf der <a href={url('preise')}>Preisseite</a>.</p>
 
-  <h2>Laufzeit, Abo-Ende und Aktualisierungen</h2>
-  <p>Die Premium-Funktionen stehen während des bezahlten Zeitraums zur Verfügung. Nach Ende des Abos kannst du die kostenlosen Grundfunktionen weiter nutzen. Bereits exportierte Inhalte kannst du für deinen eigenen Gebrauch behalten.</p>
-  <p class="mt-4">Premium Jahr läuft ab Freischaltung zwölf Monate und endet automatisch. Wenn du Premium weiter nutzen möchtest, buchst du den Tarif erneut.</p>
+  <h2>3. Eingeräumte Nutzungsrechte</h2>
+  <p>Sie dürfen die im gewählten Tarif enthaltenen Funktionen der Web-App für Ihre persönliche Mahlzeitenplanung nutzen. Das Nutzungsrecht ist bei Basic kostenlos und bei Premium an die vereinbarte Laufzeit des Abos gebunden. Es ist persönlich, nicht ausschließlich und nicht übertragbar. Wenn Ihr Tarif einen Export anbietet, können Sie die exportierten Pläne und Einkaufslisten für Ihren eigenen Gebrauch speichern und ausdrucken.</p>
+
+  <h2>4. Eigene Eingaben</h2>
+  <p>Sie behalten die Rechte, die Ihnen an Ihren eigenen Eingaben zustehen.</p>
+
+  <h2>5. Rechte, die bei {site.brand} verbleiben</h2>
+  <p>Die Rechte an der Software, dem Design und den unternehmenseigenen Inhalten verbleiben bei {site.brand} beziehungsweise bei den jeweiligen Rechteinhabern. Das Abo gewährt keine Rechte am Namen, an der Wortbildmarke oder an den als Farb- und Bewegungsmarke gezeigten Gestaltungen. Gesetzlich erlaubte Nutzungen und die Lizenzen der auf „Quellen &amp; Lizenzen“ genannten Drittinhalte bleiben unberührt.</p>
+
+  <h2>6. Einschränkungen</h2>
+  <ul>
+    <li>Sie dürfen Ihren Zugang nicht weitergeben und die Software oder ihre Inhalte ohne Erlaubnis nicht verkaufen, vermieten, unterlizenzieren oder öffentlich verbreiten.</li>
+    <li>Sie dürfen den Betrieb der App nicht stören, keine fremden Zugänge nutzen, keine technischen Schutzmaßnahmen umgehen und keine Inhalte automatisiert in größerem Umfang auslesen.</li>
+    <li>Eine Dekompilierung ist nur im gesetzlich erlaubten Umfang zulässig.</li>
+  </ul>
+
+  <h2>7. Verfügbarkeit, Änderungen und Ende des Abos</h2>
+  <p>Die Premium-Funktionen stehen während des bezahlten Zeitraums zur Verfügung. Nach Ende des Abos können Sie die kostenlosen Grundfunktionen weiter nutzen. Bereits exportierte Inhalte können Sie für Ihren eigenen Gebrauch behalten.</p>
+  <p class="mt-4">Premium Jahr läuft ab Freischaltung zwölf Monate und endet automatisch. Wenn Sie Premium weiter nutzen möchten, buchen Sie den Tarif erneut.</p>
+  <p class="mt-4">Premium Monat läuft ab Freischaltung einen Monat. Im vorgesehenen Abo-Modell verlängert es sich jeweils um einen weiteren Monat, wenn Sie es nicht bis zum Ende des laufenden Abrechnungszeitraums über Ihr Konto kündigen. Vor einer Verlängerung werden Sie gesondert über die Kündigungsfrist und die Folgen einer unterlassenen Kündigung informiert und erhalten ausreichend Zeit für die Kündigung.</p>
   <p class="mt-4">Während der vereinbarten Laufzeit stellen wir die gesetzlich erforderlichen Aktualisierungen bereit. Für Änderungen an der bereitgestellten digitalen Leistung gelten die gesetzlichen Voraussetzungen und die damit verbundenen Verbraucherrechte.</p>
+  <p class="mt-4">Durch Wartung und technische Störungen kann der Zugriff zeitweise unterbrochen sein. Die gesetzlichen Ansprüche bei Störungen der vereinbarten Leistung bleiben bestehen. Wichtige Pläne oder Listen können Sie über die Exportfunktion sichern, soweit Ihr Tarif sie enthält.</p>
 
-  <h2>Haftung und gesetzliche Ansprüche</h2>
-  <p>{site.brand} haftet nach den gesetzlichen Vorschriften für Personenschäden sowie für vorsätzlich oder grob fahrlässig verursachte Schäden. Bei leichter Fahrlässigkeit ist die Haftung für sonstige Schäden auf die Verletzung wesentlicher Vertragspflichten beschränkt, soweit das gesetzlich zulässig ist. Gesetzliche Gewährleistungsansprüche und zwingende Verbraucherrechte bleiben unberührt.</p>
+  <h2>8. Rücktritt vom Abo</h2>
+  <p>Beim vorgesehenen Online-Abschluss können Verbraucherinnen und Verbraucher grundsätzlich innerhalb von 14 Tagen ab Vertragsschluss zurücktreten. Wenn Sie ausdrücklich verlangen, dass die laufende digitale Dienstleistung bereits innerhalb dieser Frist beginnt, kann bei einem späteren Rücktritt unter den gesetzlichen Voraussetzungen ein anteiliger Betrag für die bis dahin erbrachte Leistung anfallen. Der Beginn des Zugangs allein lässt das Rücktrittsrecht bei diesem Abo nicht erlöschen. Die Testbestellung löst keinen solchen Vertrag aus.</p>
+
+  <h2>9. Hinweis zu Ernährung und Gesundheit</h2>
+  <p>Die App dient der Mahlzeitenplanung und allgemeinen Information. Sie ist kein Medizinprodukt, stellt keine Diagnosen und ersetzt keine ärztliche oder individuelle Ernährungsberatung. Die Phasenanzeige eignet sich weder zur Verhütung noch zur verlässlichen Bestimmung des Zyklus oder fruchtbarer Tage. Prüfen Sie bei Allergien oder Unverträglichkeiten die Zutaten. Gesetzliche Haftungsansprüche bleiben unberührt.</p>
+
+  <h2>10. Haftungsbeschränkung und gesetzliche Ansprüche</h2>
+  <p>{site.brand} haftet nach den gesetzlichen Vorschriften für Personenschäden sowie für vorsätzlich oder grob fahrlässig verursachte Schäden. Bei leichter Fahrlässigkeit haften wir für andere Schäden nur, wenn wir eine wichtige Pflicht aus dem Vertrag verletzt haben. In diesem Fall ersetzen wir nur Schäden, mit denen man beim Vertragsabschluss normalerweise rechnen konnte. Diese Beschränkungen gelten nur, soweit das Gesetz sie erlaubt. Gesetzliche Gewährleistungsansprüche, Ansprüche nach dem Produkthaftungsgesetz und zwingende Verbraucherrechte bleiben unberührt.</p>
+
+  <h2>11. Schlussbestimmungen</h2>
+  <p>Für das dargestellte Vertragsmodell gilt österreichisches Recht. Zwingende Verbraucherschutzvorschriften des Staates Ihres gewöhnlichen Aufenthalts und gesetzliche Gerichtsstände bleiben unberührt.</p>
 </LegalLayout>

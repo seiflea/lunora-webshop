@@ -21,7 +21,7 @@ export function initDashboard() {
   let currentPhase = '';
   let currentDay = 3;
 
-  const setDay = (day: number, announce = true) => {
+  const setDay = (day: number, announce = true, persist = true) => {
     day = Math.max(1, Math.min(len, Math.round(day)));
     currentDay = day;
     const p = phases.find((x) => day >= x.from && day <= x.to) ?? phases[0];
@@ -40,7 +40,7 @@ export function initDashboard() {
       if (announce) live.textContent = `Aktuelle Phase: ${p.name}`;
       document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((c) => carousels.get(c)?.());
     }
-    localStorage.setItem('pt-day', String(day));
+    if (persist) localStorage.setItem('pt-day', String(day));
   };
 
   // Phase per Button wählen (Alternative zum Ziehen, WCAG 2.5.7)
@@ -60,18 +60,38 @@ export function initDashboard() {
     const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) / (r.width / 280);
     return d > 85 && d < 145; // Ring-Radius 120 im viewBox-Maß
   };
-  let dragging = false;
+  // WCAG 2.5.2 (Abbrechen einer Zeigereingabe):
+  //  - pointerdown löst noch nichts aus
+  //  - beim Ziehen gibt es nur eine Vorschau (wird nicht gespeichert)
+  //  - übernommen wird erst beim Loslassen auf dem Ring
+  //  - Loslassen außerhalb des Rings, Abbruch der Berührung oder Escape stellt den alten Tag wieder her
+  let drag: { id: number; startDay: number; x: number; y: number; moved: boolean } | null = null;
   ring.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
     if (!onRing(e) && !(e.target as Element).closest('#ring-marker')) return;
-    dragging = true;
-    ring.setPointerCapture(e.pointerId);
-    marker.classList.add('dragging');
-    setDay(dayFromPointer(e));
+    drag = { id: e.pointerId, startDay: currentDay, x: e.clientX, y: e.clientY, moved: false };
+    try { ring.setPointerCapture(e.pointerId); } catch { /* z. B. synthetische Events */ }
   });
-  ring.addEventListener('pointermove', (e) => { if (dragging) setDay(dayFromPointer(e)); });
-  const stop = () => { dragging = false; marker.classList.remove('dragging'); };
-  ring.addEventListener('pointerup', stop);
-  ring.addEventListener('pointercancel', stop);
+  ring.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) return;
+    drag.moved = true;
+    marker.classList.add('dragging');
+    setDay(dayFromPointer(e), false, false); // nur Vorschau
+  });
+  const endDrag = (commit: boolean, e?: PointerEvent) => {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    marker.classList.remove('dragging');
+    if (ring.hasPointerCapture(d.id)) ring.releasePointerCapture(d.id);
+    if (commit && e && onRing(e)) setDay(dayFromPointer(e)); // erst jetzt übernehmen
+    else setDay(d.startDay, false);                          // abgebrochen → zurück
+  };
+  ring.addEventListener('pointerup', (e) => endDrag(true, e));
+  ring.addEventListener('pointercancel', () => endDrag(false));
+  ring.addEventListener('lostpointercapture', () => endDrag(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drag) endDrag(false); });
 
   // Tastatur: Pfeile ±1 Tag, Bild auf/ab = nächste Phase, Pos1/Ende
   marker.addEventListener('keydown', (e) => {

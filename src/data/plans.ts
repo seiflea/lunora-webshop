@@ -25,6 +25,6 @@ export const plans = [
     priceCents: 3999,
     period: 'pro Jahr',
     highlight: true,
-    features: ['Alles aus Premium', '2 Monate gratis gegenüber monatlich', 'Export als PDF'],
+    features: ['Alles aus Premium', '19,89 € günstiger als zwölf Monatsabos', 'Export als PDF', 'Endet nach zwölf Monaten'],
   },
 ] as const;

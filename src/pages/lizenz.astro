@@ -1,16 +1,28 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
-import { site } from '../data/site';
+import { site, url } from '../data/site';
 ---
 <LegalLayout title="Lizenzbedingungen">
+  <p>Anbieterin: {site.company}, {site.city}, Österreich. Kontaktangaben findest du im <a href={url('impressum')}>Impressum</a>. Stand: <time datetime="2026-12-06">6. Dezember 2026</time>.</p>
   <h2>Geltungsbereich</h2>
   <p>Diese Seite beschreibt, welche Nutzungsrechte ein Premium-Abo von {site.brand} im dargestellten Geschäftsmodell umfasst. Der Webshop ist ein Studienprojekt. Über die Demo-Kasse wird kein kostenpflichtiges Abo abgeschlossen.</p>
+
+  <h2>Tarife und Leistungsumfang</h2>
+  <p>Mit Basic kannst du die Grundfunktionen kostenlos nutzen. Premium bietet zusätzliche Funktionen für die Rezeptauswahl und Wochenplanung. Die Preise und die im jeweiligen Tarif enthaltenen Funktionen findest du auf der <a href={url('preise')}>Preisseite</a>.</p>
 
   <h2>Welche Nutzungsrechte du erhältst</h2>
   <p>Mit einem Premium-Abo erhältst du für die vereinbarte Laufzeit das Recht, die im gewählten Tarif enthaltenen Funktionen der Web-App für deine persönliche Mahlzeitenplanung zu nutzen. Das Nutzungsrecht ist persönlich, nicht ausschließlich und nicht übertragbar. Wenn dein Tarif einen Export anbietet, kannst du die exportierten Pläne und Einkaufslisten für deinen eigenen Gebrauch speichern und ausdrucken.</p>
 
   <h2>Welche Rechte beim Unternehmen bleiben</h2>
   <p>Die Rechte an der Software, dem Design und den unternehmenseigenen Inhalten verbleiben bei {site.brand} beziehungsweise bei den jeweiligen Rechteinhabern. Das Abo berechtigt dich dazu, die App im vereinbarten Umfang zu nutzen. Du darfst den Zugang nicht weitergeben oder die Software und bereitgestellte Inhalte ohne Erlaubnis weiterverkaufen oder öffentlich verbreiten. Gesetzlich erlaubte Nutzungen und die Lizenzen der auf „Quellen &amp; Lizenzen“ genannten Drittinhalte bleiben unberührt.</p>
+
+  <h2>Eigene Eingaben und Nutzungsgrenzen</h2>
+  <p>Du behältst die Rechte, die dir an deinen eigenen Eingaben zustehen. Die App darf nicht dazu verwendet werden, ihren Betrieb zu stören, fremde Zugänge zu nutzen oder technische Schutzmaßnahmen zu umgehen. Gesetzlich erlaubte Handlungen bleiben zulässig.</p>
+
+  <h2>Laufzeit, Abo-Ende und Aktualisierungen</h2>
+  <p>Die Premium-Funktionen stehen während des bezahlten Zeitraums zur Verfügung. Nach Ende des Abos kannst du die kostenlosen Grundfunktionen weiter nutzen. Bereits exportierte Inhalte kannst du für deinen eigenen Gebrauch behalten.</p>
+  <p class="mt-4">Premium Jahr läuft ab Freischaltung zwölf Monate und endet automatisch. Wenn du Premium weiter nutzen möchtest, buchst du den Tarif erneut.</p>
+  <p class="mt-4">Während der vereinbarten Laufzeit stellen wir die gesetzlich erforderlichen Aktualisierungen bereit. Für Änderungen an der bereitgestellten digitalen Leistung gelten die gesetzlichen Voraussetzungen und die damit verbundenen Verbraucherrechte.</p>
 
   <h2>Haftung und gesetzliche Ansprüche</h2>
   <p>{site.brand} haftet nach den gesetzlichen Vorschriften für Personenschäden sowie für vorsätzlich oder grob fahrlässig verursachte Schäden. Bei leichter Fahrlässigkeit ist die Haftung für sonstige Schäden auf die Verletzung wesentlicher Vertragspflichten beschränkt, soweit das gesetzlich zulässig ist. Gesetzliche Gewährleistungsansprüche und zwingende Verbraucherrechte bleiben unberührt.</p>

@@ -6,7 +6,7 @@ KI darf für die **technischen Teile** verwendet werden; alle **rechtlichen Teil
 werden **selbstständig** verfasst. Wörtlich generierte oder übernommene Rechtstexte sind nicht gestattet
 (Forum „Praxisbeispiel – Vorlagen“, 01.12.2026).
 
-Verwendetes Tool: Claude (Anthropic) über Claude Code.
+Verwendete Tools: Claude (Anthropic) über Claude Code sowie ChatGPT (OpenAI) für die Bewegungsmarke.
 
 ## Wofür KI verwendet wurde
 
@@ -16,6 +16,7 @@ Verwendetes Tool: Claude (Anthropic) über Claude Code.
 | Technisches Grundgerüst | Projekt-Setup (Astro, Tailwind CSS), Seitenstruktur, Layout, Navigation, Komponenten | Designvorgaben (Referenz-Screenshots, Farbpalette), Review |
 | Design & Barrierefreiheit (technisch) | Umsetzung von Farbschema, Kontrastprüfung, Fokus-Stile, Skip-Link, ARIA, Tastaturbedienung, Pausieren von Animationen, axe-Prüfung | Vorgaben, manuelle Prüfung mit WAVE / axe DevTools |
 | Dashboard (Demo-App) | Zyklus-Ring mit ziehbarem Marker und Phasen-Auswahl, Lebensmittel-Kugeln mit Animation, Nährstoff-Anzeige, Rezept-Karussell; Auswahl und Download der Fluent-Emoji-3D-Grafiken (MIT-Lizenz) | Vorgaben zu Aufbau und Bildstil |
+| Bewegungsmarke | ChatGPT erzeugte die GIF-Animation anhand des bestehenden Blumenlogos | Auswahl der Vorlage und eigener Prompt mit Vorgaben zu Bewegung, Symbolik, Farben und Proportionen |
 | Demo-Inhalte | Demo-Datensatz (Phasen, Lebensmittel, Nährwerte, Rezepttitel), kurze Werbe-/Funktionstexte auf Start- und Preisseite | Prüfung/Überarbeitung |
 | Gemockte Prozesse | Cookie-Banner-Logik, Mock-Login, Mock-Checkout, Kontaktformular-Validierung (ohne Rechtstexte) | – |
 | Logo (SVG) | Umsetzung der Bildmarke nach Vorgabe (minimalistische Blume, nur Rosa- und Grüntöne) | Wird im Rahmen von Aufgabe 3 selbst gestaltet/geprüft |

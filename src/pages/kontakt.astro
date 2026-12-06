@@ -34,7 +34,7 @@ import { site, url } from '../data/site';
         </div>
         <label class="flex gap-3">
           <input type="checkbox" name="privacy" required aria-describedby="c-privacy-err" class="mt-1 size-5 shrink-0 accent-ink" />
-          <span>[Platzhalter – Datenschutzhinweis zum Formular selbst formulieren, Link: <a class="text-blush-ink underline" href={url('datenschutz')}>Datenschutzerklärung</a>] <span aria-hidden="true">*</span></span>
+          <span>Ich habe den Hinweis zum Demo-Kontaktformular in der <a class="text-blush-ink underline" href={url('datenschutz')}>Datenschutzerklärung</a> zur Kenntnis genommen. <span aria-hidden="true">*</span></span>
         </label>
         <p id="c-privacy-err" class="text-sm text-blush-ink" hidden>Bitte bestätige den Datenschutzhinweis.</p>
         <button type="submit" class="btn-primary">Nachricht senden</button>

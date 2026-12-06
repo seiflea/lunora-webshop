@@ -3,15 +3,20 @@ import LegalLayout from '../layouts/LegalLayout.astro';
 import { site } from '../data/site';
 ---
 <LegalLayout title="Erklärung zur Barrierefreiheit">
+  <h2>Geltungsbereich</h2>
   <p>Die {site.brand} GmbH ist bemüht, ihren Webshop barrierefrei zugänglich zu machen. Dabei orientieren wir uns an den Web Content Accessibility Guidelines (WCAG) 2.2 auf Konformitätsstufe AA.</p>
   <p class="mt-4">Diese Erklärung gilt für den <a href="https://seiflea.github.io/lunora-webshop/">Webshop von {site.brand}</a> einschließlich der Demo-App und des simulierten Bestellvorgangs.</p>
 
   <h2>Stand der Vereinbarkeit mit den Anforderungen</h2>
-  <p>In den bisher geprüften Bereichen sind keine Barrieren bekannt. Eine vollständige Prüfung nach WCAG 2.2 auf Konformitätsstufe AA steht noch aus.</p>
+  <p>Maßstab für die Selbstprüfung sind die WCAG 2.2 auf Konformitätsstufe AA. In den bisher geprüften Bereichen sind keine offenen Barrieren bekannt. Die vollständige Vereinbarkeit mit WCAG 2.2 AA ist noch nicht bestätigt. Eine gesonderte Prüfung nach EN 301 549 V3.2.1 (2021-03) wurde bisher nicht durchgeführt.</p>
+
+  <h2>Nicht barrierefreie Inhalte</h2>
+  <p>Aus den bisherigen Prüfungen sind derzeit keine konkreten nicht barrierefreien Inhalte bekannt. Die Prüfung deckt noch nicht alle anwendbaren Anforderungen ab.</p>
 
   <h2>Erstellung der Erklärung</h2>
   <p>Diese Erklärung wurde am <time datetime="2026-12-06">6. Dezember 2026</time> auf Grundlage einer Selbstprüfung erstellt. Dabei kamen WAVE, axe-core und Tastaturtests zum Einsatz. Die Prüfungen umfassten auch die Darstellung auf schmalen Bildschirmen, den simulierten Bestellvorgang und die Bedienung der Demo-App.</p>
+  <p class="mt-4">Zuletzt überprüft am <time datetime="2026-12-06">6. Dezember 2026</time>.</p>
 
   <h2>Feedback und Kontakt</h2>
-  <p>Für Rückmeldungen zur Barrierefreiheit ist im Studienprojekt die Musteradresse <span class="break-words">{site.email}</span> angegeben. Die Adresse dient zur Veranschaulichung und empfängt keine Nachrichten.</p>
+  <p>Wenn du auf eine Barriere stößt oder einen Inhalt in einer anderen Form brauchst, schreib an Lea Seifried unter <a class="break-words" href="mailto:seifried.lea@gmail.com">seifried.lea@gmail.com</a>. Gib möglichst an, auf welcher Seite das Problem aufgetreten ist und was du dort tun wolltest.</p>
 </LegalLayout>

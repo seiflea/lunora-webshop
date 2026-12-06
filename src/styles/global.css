@@ -126,3 +126,13 @@ body {
 .cookie-dialog::backdrop { background: rgb(29 59 44 / 0.35); backdrop-filter: blur(3px); }
 .cookie-dialog[open] { animation: cookie-in 0.25s ease-out; }
 @keyframes cookie-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* Lange deutsche Wörter (z. B. „Datenschutzerklärung“) dürfen umbrechen –
+   wichtig bei 320 px Breite (WCAG 1.4.10) und vergrößerten Textabständen (WCAG 1.4.12) */
+h1, h2, h3, h4, legend, summary, .chip {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+main p, main li, main dd, main dt, main label, main a, main button {
+  overflow-wrap: break-word;
+}

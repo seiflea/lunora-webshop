@@ -15,7 +15,7 @@ const paid = plans.filter((p) => p.priceCents > 0);
           <legend class="text-lg font-semibold">Plan</legend>
           <div class="mt-3 grid gap-3 sm:grid-cols-2">
             {paid.map((p, i) => (
-              <label class="flex cursor-pointer items-center gap-3 rounded-2xl p-4 ring-1 ring-ink/15 has-checked:bg-rose-soft has-checked:ring-2 has-checked:ring-ink">
+              <label class="flex cursor-pointer items-center gap-3 rounded-2xl p-4 ring-1 ring-ink-soft has-checked:bg-rose-soft has-checked:ring-2 has-checked:ring-ink">
                 <input type="radio" name="plan" value={p.id} checked={i === 1} data-price={p.price} data-name={p.name} class="size-5 accent-ink" />
                 <span><span class="block font-medium">{p.name}</span><span class="text-ink-soft">{p.price} {p.period}</span></span>
               </label>
@@ -27,12 +27,12 @@ const paid = plans.filter((p) => p.priceCents > 0);
           <legend class="text-lg font-semibold">Deine Daten</legend>
           <div>
             <label for="name" class="block font-medium">Name <span aria-hidden="true">*</span></label>
-            <input id="name" name="name" required autocomplete="name" aria-describedby="name-err" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink/25" />
+            <input id="name" name="name" required autocomplete="name" aria-describedby="name-err" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink-soft" />
             <p id="name-err" class="mt-1 text-sm text-blush-ink" hidden>Bitte gib deinen Namen ein.</p>
           </div>
           <div>
             <label for="email" class="block font-medium">E-Mail <span aria-hidden="true">*</span></label>
-            <input id="email" name="email" type="email" required autocomplete="email" aria-describedby="email-err" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink/25" />
+            <input id="email" name="email" type="email" required autocomplete="email" aria-describedby="email-err" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink-soft" />
             <p id="email-err" class="mt-1 text-sm text-blush-ink" hidden>Bitte gib eine gültige E-Mail-Adresse ein.</p>
           </div>
         </fieldset>
@@ -41,7 +41,7 @@ const paid = plans.filter((p) => p.priceCents > 0);
           <legend class="text-lg font-semibold">Zahlungsart (simuliert)</legend>
           <div class="mt-3 flex flex-wrap gap-3">
             {['Kreditkarte', 'PayPal', 'SEPA-Lastschrift'].map((z, i) => (
-              <label class="flex items-center gap-2 rounded-full px-4 py-2 ring-1 ring-ink/15 has-checked:bg-mint">
+              <label class="flex items-center gap-2 rounded-full px-4 py-2 ring-1 ring-ink-soft has-checked:bg-mint">
                 <input type="radio" name="pay" value={z} checked={i === 0} class="size-5 accent-ink" /> {z}
               </label>
             ))}

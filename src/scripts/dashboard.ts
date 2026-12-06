@@ -91,7 +91,7 @@ export function initDashboard() {
   const applyMotion = () => {
     document.body.classList.toggle('motion-paused', paused);
     toggle.setAttribute('aria-pressed', String(paused));
-    toggle.textContent = paused ? '▶ Animation starten' : '⏸ Animation pausieren';
+    toggle.innerHTML = paused ? '<span aria-hidden="true">▶</span> Animation starten' : '<span aria-hidden="true">⏸</span> Animation pausieren';
     if (paused) document.querySelectorAll<HTMLElement>('.bubble').forEach((b) => (b.style.transform = ''));
   };
   toggle.addEventListener('click', () => {

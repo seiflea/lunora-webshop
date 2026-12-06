@@ -19,7 +19,7 @@ Verwendetes Tool: Claude (Anthropic) über Claude Code.
 | Demo-Inhalte | Demo-Datensatz (Phasen, Lebensmittel, Nährwerte, Rezepttitel), kurze Werbe-/Funktionstexte auf Start- und Preisseite | Prüfung/Überarbeitung |
 | Gemockte Prozesse | Cookie-Banner-Logik, Mock-Login, Mock-Checkout, Kontaktformular-Validierung (ohne Rechtstexte) | – |
 | Logo (SVG) | Umsetzung der Bildmarke nach Vorgabe (minimalistische Blume, nur Rosa- und Grüntöne) | Wird im Rahmen von Aufgabe 3 selbst gestaltet/geprüft |
-| Video | Automatisierte Bildschirmaufnahme der Website (Playwright-Skript), Schnitt, Einmischen der Musik (ffmpeg), Untertitel und Videobeschreibung | Auswahl der Musik, Lizenzprüfung der Musik |
+| Video | Automatisierte Bildschirmaufnahme der Website (Playwright-Skript), Schnitt, Einmischen der Musik (ffmpeg), Untertitel, Videobeschreibung, Audiodeskription (Beschreibungstexte, Sprachsynthese-Skript, Umschalter im Player) | Auswahl der Musik, Lizenzprüfung der Musik |
 | Deployment | GitHub-Actions-Workflow für GitHub Pages | – |
 | README | Technische Faktenübersicht (welche Daten wo verarbeitet werden, Medien, Hosting) als Grundlage für die selbst verfassten Rechtstexte – ohne rechtliche Bewertung | Rechtliche Bewertung und Texte |
 

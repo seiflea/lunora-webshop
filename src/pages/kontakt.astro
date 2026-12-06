@@ -13,24 +13,24 @@ import { url } from '../data/site';
         <div class="grid gap-5 sm:grid-cols-2">
           <div>
             <label for="c-name" class="block font-medium">Name <span aria-hidden="true">*</span></label>
-            <input id="c-name" name="name" required autocomplete="name" aria-describedby="c-name-err" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink/25" />
+            <input id="c-name" name="name" required autocomplete="name" aria-describedby="c-name-err" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink-soft" />
             <p id="c-name-err" class="mt-1 text-sm text-blush-ink" hidden>Bitte gib deinen Namen ein.</p>
           </div>
           <div>
             <label for="c-email" class="block font-medium">E-Mail <span aria-hidden="true">*</span></label>
-            <input id="c-email" name="email" type="email" required autocomplete="email" aria-describedby="c-email-err" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink/25" />
+            <input id="c-email" name="email" type="email" required autocomplete="email" aria-describedby="c-email-err" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink-soft" />
             <p id="c-email-err" class="mt-1 text-sm text-blush-ink" hidden>Bitte gib eine gültige E-Mail-Adresse ein.</p>
           </div>
         </div>
         <div>
           <label for="c-topic" class="block font-medium">Thema</label>
-          <select id="c-topic" name="topic" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink/25">
+          <select id="c-topic" name="topic" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink-soft">
             <option>Allgemeine Frage</option><option>Abo & Zahlung</option><option>Technisches Problem</option><option>Datenschutz-Anfrage</option>
           </select>
         </div>
         <div>
           <label for="c-msg" class="block font-medium">Nachricht <span aria-hidden="true">*</span></label>
-          <textarea id="c-msg" name="msg" rows="5" required aria-describedby="c-msg-err" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink/25"></textarea>
+          <textarea id="c-msg" name="msg" rows="5" required aria-describedby="c-msg-err" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink-soft"></textarea>
           <p id="c-msg-err" class="mt-1 text-sm text-blush-ink" hidden>Bitte schreib eine Nachricht.</p>
         </div>
         <label class="flex gap-3">

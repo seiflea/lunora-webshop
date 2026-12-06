@@ -1,15 +1,17 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
 import LegalPlaceholder from '../components/LegalPlaceholder.astro';
+import { url } from '../data/site';
 // Tabelle aller eingesetzten Medien. Neue Einträge hier ergänzen.
 const media = [
-  { medium: 'Schriftart „Outfit“', typ: 'Schriftart', quelle: 'Fontsource (npm @fontsource-variable/outfit), lokal eingebunden', urheber: '', lizenz: '', ort: 'gesamte Website' },
-  { medium: 'Fluent Emoji 3D (Lebensmittel, Gerichte, Icons)', typ: 'Grafik (PNG)', quelle: 'github.com/microsoft/fluentui-emoji', urheber: '', lizenz: '', ort: 'Demo-App, Startseite, Cookie-Banner' },
-  { medium: 'Logo / Bildmarke', typ: 'Grafik (SVG)', quelle: 'Eigenes Werk', urheber: '', lizenz: '', ort: 'Header, Favicon' },
-  { medium: 'Demo-Video „InTune in 40 Sekunden“', typ: 'Video', quelle: 'Bildschirmaufnahme der eigenen Website (automatisiert erstellt)', urheber: '', lizenz: '', ort: 'Startseite' },
-  { medium: 'Musik „Soft Ambient“ (Dateiname: sub_clair-soft-ambient-634887)', typ: 'Musik', quelle: '', urheber: '', lizenz: '', ort: 'Tonspur des Demo-Videos' },
-  { medium: '[Foto]', typ: 'Bild', quelle: '', urheber: '', lizenz: '', ort: '' },
-  { medium: 'Website-Texte & Rezepte', typ: 'Text', quelle: '', urheber: '', lizenz: '', ort: 'gesamte Website' },
+  { medium: 'Schriftart „Outfit“', typ: 'Schriftart', quelle: 'Outfit Fonts, eingebunden über Fontsource', quelleUrl: 'https://github.com/Outfitio/Outfit-Fonts', urheber: 'Copyright 2021 The Outfit Project Authors', lizenz: 'SIL Open Font License 1.1', lizenzUrl: url('media/fonts/OFL-outfit.txt'), ort: 'gesamte Website' },
+  { medium: 'Fluent Emoji 3D', typ: 'Grafik (PNG)', quelle: 'Microsoft Fluent Emoji', quelleUrl: 'https://github.com/microsoft/fluentui-emoji', urheber: 'Copyright (c) Microsoft Corporation.', lizenz: 'MIT-Lizenz', lizenzUrl: url('media/emoji/LICENSE-fluentui-emoji.txt'), ort: 'Webshop, Demo-App und Demo-Video' },
+  { medium: 'Logo und Favicon', typ: 'Grafik (SVG)', quelle: 'Projektgrafik nach Gestaltungsvorgaben der Betreiberin, mit KI-Unterstützung umgesetzt', ort: 'Header, Favicon' },
+  { medium: 'Demo-Video und Vorschaubild', typ: 'Video, Bild und Untertitel', quelle: 'Automatisierte Bildschirmaufnahme mit Playwright. Im Bild erscheinen unter anderem Fluent Emoji und Outfit.', ort: 'Startseite' },
+  { medium: '„Soft Ambient“', typ: 'Musik', quelle: 'Pixabay, Track 634887', quelleUrl: 'https://pixabay.com/music/ambient-soft-ambient-634887/', urheber: 'Sub_Clair (Name auf Pixabay)', lizenz: 'Pixabay Content License', lizenzUrl: 'https://pixabay.com/service/terms/', ort: 'Hintergrundmusik im Demo-Video' },
+  { medium: 'Audiodeskription', typ: 'Sprache und Beschreibungstext', quelle: 'Für das Projekt erstellte Beschreibungen, vertont mit Windows-Sprachsynthese', ort: 'Videoversion mit Audiodeskription' },
+  { medium: 'Schwebende Lebensmittel', typ: 'Animation', quelle: 'CSS und JavaScript des Projekts. Die animierten Grafiken stammen aus Fluent Emoji.', ort: 'Demo-App und Demo-Video' },
+  { medium: 'Website-Texte und Rezeptdaten', typ: 'Text', quelle: 'Projektinhalte, teilweise mit KI-Unterstützung erstellt', ort: 'Webshop und Demo-App' },
 ];
 const cols = ['Medium', 'Typ', 'Quelle', 'Urheber:in', 'Lizenz / Recht', 'Verwendet in'];
 ---
@@ -21,8 +23,11 @@ const cols = ['Medium', 'Typ', 'Quelle', 'Urheber:in', 'Lizenz / Recht', 'Verwen
         {media.map((m) => (
           <tr class="border-t border-ink/10">
             <th scope="row" class="px-4 py-3 font-medium">{m.medium}</th>
-            <td class="px-4 py-3">{m.typ}</td><td class="px-4 py-3">{m.quelle || '–'}</td>
-            <td class="px-4 py-3">{m.urheber || '–'}</td><td class="px-4 py-3">{m.lizenz || '–'}</td><td class="px-4 py-3">{m.ort || '–'}</td>
+            <td class="px-4 py-3">{m.typ}</td>
+            <td class="px-4 py-3">{m.quelleUrl ? <a href={m.quelleUrl}>{m.quelle}</a> : m.quelle}</td>
+            <td class="px-4 py-3">{m.urheber || '–'}</td>
+            <td class="px-4 py-3">{m.lizenzUrl ? <a href={m.lizenzUrl}>{m.lizenz}</a> : '–'}</td>
+            <td class="px-4 py-3">{m.ort}</td>
           </tr>
         ))}
       </tbody>

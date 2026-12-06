@@ -2,17 +2,19 @@
 import LegalLayout from '../layouts/LegalLayout.astro';
 import { url } from '../data/site';
 // Tabelle aller eingesetzten Medien. Neue Einträge hier ergänzen.
+// en: Felder mit englischem Text (lang="en" für die Aussprache im Screenreader)
 const media = [
-  { medium: 'Schriftart „Outfit“', typ: 'Schriftart', quelle: 'Outfit Fonts, eingebunden über Fontsource', quelleUrl: 'https://github.com/Outfitio/Outfit-Fonts', urheber: 'Copyright 2021 The Outfit Project Authors', lizenz: 'SIL Open Font License 1.1', lizenzUrl: url('media/fonts/OFL-outfit.txt'), ort: 'gesamte Website' },
-  { medium: 'Fluent Emoji 3D', typ: 'Grafik (PNG)', quelle: 'Microsoft Fluent Emoji', quelleUrl: 'https://github.com/microsoft/fluentui-emoji', urheber: 'Copyright (c) Microsoft Corporation.', lizenz: 'MIT-Lizenz', lizenzUrl: url('media/emoji/LICENSE-fluentui-emoji.txt'), ort: 'Webshop, Demo-App und Demo-Video' },
+  { medium: 'Schriftart „Outfit“', typ: 'Schriftart', quelle: 'Outfit Fonts, eingebunden über Fontsource', quelleUrl: 'https://github.com/Outfitio/Outfit-Fonts', urheber: 'Copyright 2021 The Outfit Project Authors', lizenz: 'SIL Open Font License 1.1', lizenzUrl: url('media/fonts/OFL-outfit.txt'), ort: 'gesamte Website', en: ['urheber', 'lizenz'] },
+  { medium: 'Fluent Emoji 3D', typ: 'Grafik (PNG)', quelle: 'Microsoft Fluent Emoji', quelleUrl: 'https://github.com/microsoft/fluentui-emoji', urheber: 'Copyright (c) Microsoft Corporation.', lizenz: 'MIT-Lizenz', lizenzUrl: url('media/emoji/LICENSE-fluentui-emoji.txt'), ort: 'Webshop, Demo-App und Demo-Video', en: ['urheber'] },
   { medium: 'Logo und Favicon', typ: 'Grafik (SVG)', quelle: 'Projektgrafik nach Gestaltungsvorgaben der Betreiberin, mit KI-Unterstützung umgesetzt', urheber: 'Gestaltungsvorgaben: Lea Seifried', lizenz: 'Projektgrafik, keine freie Lizenz angegeben', ort: 'Header, Favicon' },
   { medium: 'Demo-Video und Vorschaubild', typ: 'Video, Bild und Untertitel', quelle: 'Automatisierte Bildschirmaufnahme mit Playwright. Im Bild erscheinen unter anderem Fluent Emoji und Outfit.', urheber: 'Konzept und Szenenauswahl: Lea Seifried', lizenz: 'Projektaufnahme, enthaltene Fremdmedien nach ihrer jeweiligen Lizenz', ort: 'Startseite' },
-  { medium: '„Soft Ambient“', typ: 'Musik', quelle: 'Pixabay, Track 634887', quelleUrl: 'https://pixabay.com/music/ambient-soft-ambient-634887/', urheber: 'Sub_Clair (Name auf Pixabay)', lizenz: 'Pixabay Content License', lizenzUrl: 'https://pixabay.com/service/terms/', ort: 'Hintergrundmusik im Demo-Video' },
+  { medium: '„Soft Ambient“', typ: 'Musik', quelle: 'Pixabay, Track 634887', quelleUrl: 'https://pixabay.com/music/ambient-soft-ambient-634887/', urheber: 'Sub_Clair (Name auf Pixabay)', lizenz: 'Pixabay Content License', lizenzUrl: 'https://pixabay.com/service/terms/', ort: 'Hintergrundmusik im Demo-Video', en: ['medium', 'lizenz'] },
   { medium: 'Audiodeskription', typ: 'Sprache und Beschreibungstext', quelle: 'Eigene Sprachaufnahme', urheber: 'Sprecherin: Lea Seifried', lizenz: 'Projektaufnahme, keine freie Lizenz angegeben', ort: 'Videoversion mit Audiodeskription' },
   { medium: 'Schwebende Lebensmittel', typ: 'Animation', quelle: 'CSS und JavaScript des Projekts. Die animierten Grafiken stammen aus Fluent Emoji.', urheber: 'Projektanimation mit KI-Unterstützung, Grafiken: Microsoft Corporation', lizenz: 'MIT-Lizenz für die verwendeten Fluent Emoji', lizenzUrl: url('media/emoji/LICENSE-fluentui-emoji.txt'), ort: 'Demo-App und Demo-Video' },
   { medium: 'Aufblühende Blume', typ: 'Animation', quelle: 'Mit ChatGPT aus dem Lunora-Nourished-Logo erstellt', urheber: 'Gestaltungsvorgaben und Prompt: Lea Seifried', lizenz: 'OpenAI-Nutzungsbedingungen für Europa', lizenzUrl: 'https://openai.com/de-DE/policies/eu-terms-of-use/', ort: 'Über uns, Entwurf der Bewegungsmarke' },
   { medium: 'Website-Texte und Rezeptdaten', typ: 'Text', quelle: 'Projektinhalte, teilweise mit KI-Unterstützung erstellt', urheber: 'Eigene Textbeiträge: Lea Seifried', lizenz: 'Keine freie Lizenz angegeben', ort: 'Webshop und Demo-App' },
 ];
+const lang = (m: { en?: string[] }, f: string) => (m.en?.includes(f) ? 'en' : undefined);
 const cols = ['Medium', 'Typ', 'Quelle', 'Urheber:in', 'Lizenz / Recht', 'Verwendet in'];
 ---
 <LegalLayout wide title="Quellen & Lizenzen" lead="Übersicht aller verwendeten Medien und ihrer Nutzungsrechte.">
@@ -23,11 +25,11 @@ const cols = ['Medium', 'Typ', 'Quelle', 'Urheber:in', 'Lizenz / Recht', 'Verwen
       <tbody>
         {media.map((m) => (
           <tr class="border-t border-ink/10">
-            <th scope="row" class="px-4 py-3 font-medium">{m.medium}</th>
+            <th scope="row" class="px-4 py-3 font-medium" lang={lang(m, 'medium')}>{m.medium}</th>
             <td class="px-4 py-3">{m.typ}</td>
             <td class="px-4 py-3">{m.quelleUrl ? <a href={m.quelleUrl}>{m.quelle}</a> : m.quelle}</td>
-            <td class="px-4 py-3">{m.urheber || '–'}</td>
-            <td class="px-4 py-3">{m.lizenzUrl ? <a href={m.lizenzUrl}>{m.lizenz}</a> : m.lizenz}</td>
+            <td class="px-4 py-3" lang={lang(m, "urheber")}>{m.urheber || "–"}</td>
+            <td class="px-4 py-3" lang={lang(m, "lizenz")}>{m.lizenzUrl ? <a href={m.lizenzUrl}>{m.lizenz}</a> : m.lizenz}</td>
             <td class="px-4 py-3">{m.ort}</td>
           </tr>
         ))}
@@ -36,7 +38,7 @@ const cols = ['Medium', 'Typ', 'Quelle', 'Urheber:in', 'Lizenz / Recht', 'Verwen
   </div>
   <h2>Demo-Video</h2>
   <p>
-    Für das Demo-Video habe ich, Lea Seifried, den Ablauf festgelegt, die Szenen ausgewählt und ihre Reihenfolge bestimmt. Weiters habe ich die Hintergrundmusik ausgewählt. Die Bildschirmaufnahme des Webshops wurde mit einem von Claude erstellten Skript automatisiert. Im Video sind die von der Webpage verwendeten Microsoft Fluent Emoji und die Schriftart Outfit zu sehen. Als Hintergrundmusik läuft „Soft Ambient“ von Sub_Clair. Die Quellen und Lizenzen dieser Medien sind auf dieser Seite aufgeführt.
+    Für das Demo-Video habe ich, Lea Seifried, den Ablauf festgelegt, die Szenen ausgewählt und ihre Reihenfolge bestimmt. Weiters habe ich die Hintergrundmusik ausgewählt. Die Bildschirmaufnahme des Webshops wurde mit einem von Claude erstellten Skript automatisiert. Im Video sind die von der Webpage verwendeten Microsoft Fluent Emoji und die Schriftart Outfit zu sehen. Als Hintergrundmusik läuft „<span lang="en">Soft Ambient</span>“ von Sub_Clair. Die Quellen und Lizenzen dieser Medien sind auf dieser Seite aufgeführt.
   </p>
 
   <h2>Website-Texte</h2>

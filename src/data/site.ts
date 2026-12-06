@@ -1,10 +1,10 @@
-// Zentrale Angaben zum (fiktiven) Unternehmen.
-// ACHTUNG: Name ist ein ARBEITSTITEL. Vor Abgabe Markenrecherche
-// (EUIPO eSearch, TMview, Madrid Monitor) selbst durchführen und ggf. ersetzen.
+// Zentrale Angaben zum Unternehmen (fiktiv, siehe Impressum).
+// Marke: Lunora Nourished (Recherche siehe Über uns).
+//
 export const site = {
   brand: 'Lunora Nourished',
   tagline: 'Essen im Takt deines Zyklus',
-  company: 'Lunora Nourished GmbH (fiktiv)',
+  company: 'Lunora Nourished GmbH',
   city: 'Wien',
   address: 'Fantasiestraße 3, 1010 Wien, Österreich',
   email: 'kontakt@lunora-nourished.example',

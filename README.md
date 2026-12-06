@@ -73,7 +73,7 @@ Hinweis: Die Website setzt **keine Cookies im technischen Sinn**, sondern nutzt 
 | Logo / Bildmarke | eigene Gestaltung (SVG) | – |
 | Texte (Werbetexte, Rezeptnamen, Nährwerte) | erstellt mit KI-Unterstützung, siehe KI-Verwendung.md | – |
 | Video „InTune in 40 Sekunden“ | automatisierte Bildschirmaufnahme der eigenen Website (Skript `scripts/record-video.mjs`, KI-erstellt), zeigt auch Fluent Emojis und Schrift „Outfit“ | – |
-| Sprachspur der Audiodeskription | Windows-Sprachsynthese, Stimme „Microsoft Michael“ (de-AT), erzeugt mit `scripts/make-audio-description.ps1` | **selbst prüfen** (Nutzungsbedingungen der Stimme) |
+| Sprachspur der Audiodeskription | eigene Sprachaufnahmen der Betreiberin (6 Sätze), geschnitten und lautstärkeangeglichen mit `scripts/make-audio-description.ps1`; Rohaufnahmen liegen nicht im Repo | eigenes Werk |
 | Musik (Tonspur des Videos) | von der Betreiberin ausgewählt, Datei `sub_clair-soft-ambient-634887.mp3` | **selbst ergänzen** |
 
 ### Barrierefreiheit (technisch umgesetzt)
